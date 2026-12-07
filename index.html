@@ -1,0 +1,2830 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>大学受験 英語4択マスター</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,600&family=Noto+Sans+JP:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       1. Design Tokens & Reset
+       ========================================================================== */
+    :root {
+      --bg-base: #0B1120;
+      --bg-elevated: #111827;
+      --surface-card: #FFFFFF;
+      --surface-pearl-top: #F8FAFC;
+      --surface-pearl-bot: #E2E8F0;
+      --text-on-dark: #F8FAFC;
+      --text-muted-dark: #94A3B8;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --accent-indigo: #4F46E5;
+      --accent-indigo-dark: #3730A3;
+      --accent-indigo-light: #EEF2FF;
+      --accent-violet: #6366F1;
+      --success-bg: #ECFDF5;
+      --success-border: #10B981;
+      --success-text: #065F46;
+      --danger-bg: #FEF2F2;
+      --danger-border: #EF4444;
+      --danger-text: #991B1B;
+      --font-sans: "Plus Jakarta Sans", "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+      --font-serif: "Lora", Georgia, "Times New Roman", serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100dvh;
+      background-color: var(--bg-base);
+      color: var(--text-on-dark);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font-family: inherit;
+      border: none;
+      background: none;
+      cursor: pointer;
+      color: inherit;
+    }
+
+    button > * {
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       2. Ambient Background (Non-interactive)
+       ========================================================================== */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(79, 70, 229, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(99, 102, 241, 0.18) 0%, transparent 48%),
+        linear-gradient(180deg, #0B1120 0%, #0F172A 100%);
+    }
+
+    .ambient-grid {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* ==========================================================================
+       3. App Shell & Header
+       ========================================================================== */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 680px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      padding: 0 16px;
+    }
+
+    .app-shell.quiz-mode {
+      height: 100dvh;
+      max-height: 100dvh;
+      overflow: hidden;
+    }
+
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 0;
+      flex-shrink: 0;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-emblem {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.4);
+      flex-shrink: 0;
+    }
+
+    .brand-titles {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: clamp(0.95rem, 3.6vw, 1.15rem);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #FFFFFF;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.72rem;
+      color: #A5B4FC;
+      letter-spacing: 0.03em;
+      display: block;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #F8FAFC;
+      transition: transform 0.18s ease, background 0.18s ease;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* ==========================================================================
+       4. Screen Management
+       ========================================================================== */
+    .screen {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      min-height: 0;
+      padding-bottom: 20px;
+      animation: fadeSlideIn 0.25s ease forwards;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    #screen-quiz.active {
+      padding-bottom: 10px;
+      overflow: hidden;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ==========================================================================
+       5. Step Badges & Shared Pills
+       ========================================================================== */
+    .step-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 4px 0 18px;
+    }
+
+    .step-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #E0E7FF;
+    }
+
+    .step-dots {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .step-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .step-dot.active {
+      background: #818CF8;
+      box-shadow: 0 0 8px #818CF8;
+    }
+
+    .count-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #6EE7B7;
+    }
+
+    .count-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #10B981;
+    }
+
+    /* ==========================================================================
+       6. Step 1: Circular Category Selection
+       ========================================================================== */
+    .step1-hero {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .step1-heading {
+      font-size: clamp(1.25rem, 4.5vw, 1.55rem);
+      font-weight: 800;
+      color: #FFFFFF;
+      letter-spacing: -0.01em;
+    }
+
+    .step1-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted-dark);
+      margin-top: 4px;
+    }
+
+    .category-circle-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      width: 100%;
+      max-width: 390px;
+      margin: auto;
+      padding: 6px 4px;
+    }
+
+    .cat-circle-btn {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background: linear-gradient(145deg, var(--surface-pearl-top) 0%, var(--surface-pearl-bot) 100%);
+      color: var(--text-primary);
+      border: 2px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 12px 26px rgba(2, 6, 23, 0.45), inset 0 2px 4px rgba(255, 255, 255, 0.9);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 14px;
+      text-align: center;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background 0.22s ease, color 0.22s ease;
+    }
+
+    .cat-circle-btn:hover {
+      transform: translateY(-2px) scale(1.015);
+    }
+
+    .cat-circle-btn.selected {
+      background: linear-gradient(145deg, #4338CA 0%, #4F46E5 52%, #6366F1 100%);
+      color: #FFFFFF;
+      border-color: #C7D2FE;
+      box-shadow: 0 0 0 3px #0B1120, 0 0 0 6px #818CF8, 0 16px 32px rgba(79, 70, 229, 0.55);
+      transform: translateY(-3px) scale(1.03);
+    }
+
+    .cat-check-badge {
+      position: absolute;
+      top: 7%;
+      left: 7%;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #10B981;
+      color: #FFFFFF;
+      border: 2px solid #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.74rem;
+      font-weight: 800;
+      opacity: 0;
+      transform: scale(0.6);
+      transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .cat-circle-btn.selected .cat-check-badge {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .cat-count-badge {
+      position: absolute;
+      top: 4px;
+      right: -4px;
+      padding: 3px 7px;
+      border-radius: 9999px;
+      background: #0F172A;
+      color: #F8FAFC;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      font-size: 0.65rem;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      box-shadow: 0 4px 10px rgba(2, 6, 23, 0.35);
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .cat-circle-btn.selected .cat-count-badge {
+      background: #FFFFFF;
+      color: #3730A3;
+      border-color: #C7D2FE;
+    }
+
+    .cat-circle-btn.selected .cat-check-badge {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .cat-icon-ring {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+    }
+
+    .cat-icon-all { background: linear-gradient(135deg, #E0E7FF 0%, #C7D2FE 100%); color: #4338CA; }
+    .cat-icon-vocab { background: linear-gradient(135deg, #DBEAFE 0%, #BFDBFE 100%); color: #1D4ED8; }
+    .cat-icon-grammar { background: linear-gradient(135deg, #FCE7F3 0%, #FBCFE8 100%); color: #BE185D; }
+    .cat-icon-idiom { background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%); color: #B45309; }
+
+    .cat-circle-btn.selected .cat-icon-ring {
+      background: rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+    }
+
+    .cat-label-jp {
+      font-size: clamp(1rem, 3.8vw, 1.18rem);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .cat-label-en {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      opacity: 0.72;
+    }
+
+    .cat-circle-btn.selected .cat-label-en {
+      opacity: 0.92;
+      color: #E0E7FF;
+    }
+
+    .bottom-cta-wrap {
+      margin-top: auto;
+      padding-top: 18px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .cta-pill-btn {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      max-width: 360px;
+      min-height: 54px;
+      padding: 14px 28px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #4F46E5 0%, #6366F1 100%);
+      color: #FFFFFF;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 12px 26px rgba(79, 70, 229, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .cta-pill-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px rgba(79, 70, 229, 0.55);
+    }
+
+    .cta-pill-btn:active {
+      transform: scale(0.98);
+    }
+
+    .cta-pill-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+      animation: shimmerSweep 3.2s infinite;
+    }
+
+    @keyframes shimmerSweep {
+      0% { left: -100%; }
+      45%, 100% { left: 160%; }
+    }
+
+    .back-pill-btn {
+      min-height: 54px;
+      padding: 14px 20px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #E2E8F0;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-shrink: 0;
+      transition: background 0.18s ease;
+    }
+
+    .back-pill-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    /* ==========================================================================
+       7. Step 2: Minimal & Stylish Settings
+       ========================================================================== */
+    .selected-cat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      color: var(--text-primary);
+      font-size: 0.8rem;
+      font-weight: 800;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    .settings-section {
+      margin-bottom: 18px;
+    }
+
+    .section-divider-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: #CBD5E1;
+    }
+
+    .section-divider-head::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .diff-grid-top {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .diff-grid-bot {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .diff-card-btn {
+      background: #FFFFFF;
+      color: var(--text-primary);
+      border-radius: 18px;
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 2px solid transparent;
+      box-shadow: 0 8px 20px rgba(2, 6, 23, 0.35);
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+
+    .diff-card-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .diff-card-btn.selected {
+      background: linear-gradient(145deg, #4338CA 0%, #4F46E5 100%);
+      color: #FFFFFF;
+      border-color: #A5B4FC;
+      box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.38), 0 12px 24px rgba(79, 70, 229, 0.45);
+    }
+
+    .diff-icon {
+      font-size: 1.35rem;
+      line-height: 1;
+    }
+
+    .diff-jp {
+      font-size: 0.96rem;
+      font-weight: 800;
+    }
+
+    .diff-capsule {
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      background: #F1F5F9;
+      color: #475569;
+    }
+
+    .diff-card-btn.selected .diff-capsule {
+      background: rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+    }
+
+    .segment-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .segment-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .seg-pill-btn {
+      background: #FFFFFF;
+      color: var(--text-primary);
+      border-radius: 14px;
+      min-height: 46px;
+      padding: 10px 8px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 2px solid transparent;
+      box-shadow: 0 6px 16px rgba(2, 6, 23, 0.3);
+      transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    .seg-pill-btn.selected {
+      background: linear-gradient(135deg, #4338CA 0%, #4F46E5 100%);
+      color: #FFFFFF;
+      border-color: #A5B4FC;
+      box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.35);
+    }
+
+    /* ==========================================================================
+       8. Step 3: Zero-Scroll 100dvh Quiz Screen
+       ========================================================================== */
+    .quiz-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-shrink: 0;
+    }
+
+    .quiz-progress-text {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #F8FAFC;
+    }
+
+    .quiz-streak-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #FCD34D;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .timer-track {
+      width: 100%;
+      height: 5px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      margin-bottom: 8px;
+      flex-shrink: 0;
+    }
+
+    .timer-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #34D399 0%, #818CF8 100%);
+      border-radius: 9999px;
+      transition: width 0.1s linear, background 0.2s ease;
+    }
+
+    .timer-fill.warning {
+      background: linear-gradient(90deg, #F87171 0%, #EF4444 100%);
+    }
+
+    .question-card {
+      background: #FFFFFF;
+      color: var(--text-primary);
+      border-radius: 20px;
+      padding: 12px 16px;
+      box-shadow: 0 14px 32px rgba(2, 6, 23, 0.45);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      flex: 1 1 auto;
+      min-height: 112px;
+      max-height: 36dvh;
+      margin-bottom: 10px;
+      overflow-y: auto;
+    }
+
+    .q-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-shrink: 0;
+    }
+
+    .q-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .q-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 9999px;
+      background: #EEF2FF;
+      color: #4338CA;
+    }
+
+    .q-tag-diff {
+      background: #F1F5F9;
+      color: #475569;
+    }
+
+    /* Speaker Buttons */
+    .speak-circle-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #EEF2FF;
+      color: #4F46E5;
+      border: 1px solid #C7D2FE;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .speak-circle-btn:hover {
+      background: #E0E7FF;
+    }
+
+    .speak-circle-btn:active {
+      transform: scale(0.92);
+    }
+
+    .speak-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin: 6px auto 0;
+      padding: 5px 14px;
+      border-radius: 9999px;
+      background: #EEF2FF;
+      color: #4338CA;
+      border: 1px solid #C7D2FE;
+      font-size: 0.76rem;
+      font-weight: 800;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .speak-pill-btn:hover {
+      background: #E0E7FF;
+    }
+
+    .speak-pill-btn:active {
+      transform: scale(0.95);
+    }
+
+    .speaking {
+      background: #4F46E5 !important;
+      color: #FFFFFF !important;
+      border-color: #4338CA !important;
+      animation: speakPulse 0.9s infinite ease-in-out;
+    }
+
+    @keyframes speakPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.5); }
+      50% { box-shadow: 0 0 0 7px rgba(79, 70, 229, 0); }
+    }
+
+    /* Single Word / Idiom Display */
+    .q-word-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      my: auto;
+      padding: 2px 4px;
+    }
+
+    .q-word-text {
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 5vw, 2.05rem);
+      font-weight: 700;
+      color: #0F172A;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    /* Grammar Sentence Display */
+    .q-sentence-wrap {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .q-sentence-text {
+      font-family: var(--font-serif);
+      font-size: clamp(0.98rem, 3.6vw, 1.18rem);
+      font-weight: 600;
+      color: #0F172A;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+
+    .blank-slot {
+      display: inline-block;
+      padding: 0 8px;
+      margin: 0 2px;
+      border-radius: 6px;
+      background: #EEF2FF;
+      color: #4F46E5;
+      font-family: var(--font-sans);
+      font-weight: 800;
+      border-bottom: 2px solid #4F46E5;
+    }
+
+    .blank-filled {
+      display: inline-block;
+      padding: 1px 8px;
+      margin: 0 2px;
+      border-radius: 6px;
+      background: #DCFCE7;
+      color: #166534;
+      font-weight: 700;
+      border-bottom: 2px solid #16A34A;
+    }
+
+    .q-jp-trans-box {
+      background: #F8FAFC;
+      border-left: 3px solid #4F46E5;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #334155;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+
+    .q-jp-tag {
+      display: inline-block;
+      background: #4F46E5;
+      color: #FFFFFF;
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 4px;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    /* 4 Choices */
+    .choices-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+      flex-shrink: 0;
+      margin-bottom: 8px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 14px;
+      background: #FFFFFF;
+      color: var(--text-primary);
+      border: 2px solid #E2E8F0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      box-shadow: 0 4px 12px rgba(2, 6, 23, 0.25);
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: #818CF8;
+      background: #F8FAFC;
+      transform: translateY(-1px);
+    }
+
+    .choice-btn:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .choice-btn:disabled {
+      cursor: default;
+    }
+
+    .choice-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #EEF2FF;
+      color: #4338CA;
+      font-size: 0.76rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .choice-label {
+      font-size: clamp(0.84rem, 3.3vw, 0.94rem);
+      font-weight: 700;
+      line-height: 1.35;
+      white-space: normal;
+      word-break: break-word;
+    }
+
+    .choice-btn.is-correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .choice-btn.is-correct .choice-letter {
+      background: #10B981;
+      color: #FFFFFF;
+    }
+
+    .choice-btn.is-wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    .choice-btn.is-wrong .choice-letter {
+      background: #EF4444;
+      color: #FFFFFF;
+    }
+
+    .choice-btn.is-dimmed {
+      opacity: 0.55;
+    }
+
+    /* Bottom Fixed-Height 56px Action Bar */
+    .quiz-bottom-bar {
+      height: 56px;
+      min-height: 56px;
+      border-radius: 16px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      flex-shrink: 0;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .quiz-bottom-bar.state-correct {
+      background: linear-gradient(135deg, #059669 0%, #10B981 100%);
+      border-color: #6EE7B7;
+    }
+
+    .quiz-bottom-bar.state-wrong {
+      background: linear-gradient(135deg, #DC2626 0%, #EF4444 100%);
+      border-color: #FCA5A5;
+    }
+
+    .bar-status-msg {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #CBD5E1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .quiz-bottom-bar.state-correct .bar-status-msg,
+    .quiz-bottom-bar.state-wrong .bar-status-msg {
+      color: #FFFFFF;
+    }
+
+    .next-q-btn {
+      padding: 9px 18px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      color: #0F172A;
+      font-size: 0.84rem;
+      font-weight: 800;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+      flex-shrink: 0;
+      transition: transform 0.15s ease;
+    }
+
+    .next-q-btn.visible {
+      display: inline-flex;
+    }
+
+    .next-q-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* ==========================================================================
+       9. Step 4: Result & Review Screen
+       ========================================================================== */
+    .result-hero-card {
+      background: #FFFFFF;
+      color: var(--text-primary);
+      border-radius: 24px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 16px 36px rgba(2, 6, 23, 0.45);
+      margin-bottom: 16px;
+    }
+
+    .rank-badge-circle {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      margin: 0 auto 10px;
+      background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+      color: #FFFFFF;
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 22px rgba(79, 70, 229, 0.4);
+    }
+
+    .result-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .result-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .metric-box {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      padding: 12px 10px;
+    }
+
+    .metric-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #64748B;
+      margin-bottom: 4px;
+    }
+
+    .metric-value {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #0F172A;
+    }
+
+    .review-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .review-heading {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .filter-tabs {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 3px;
+      border-radius: 9999px;
+    }
+
+    .filter-tab-btn {
+      padding: 5px 12px;
+      border-radius: 9999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #CBD5E1;
+    }
+
+    .filter-tab-btn.active {
+      background: #FFFFFF;
+      color: #0F172A;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .review-item-card {
+      background: #FFFFFF;
+      color: var(--text-primary);
+      border-radius: 16px;
+      padding: 14px;
+      border-left: 5px solid #10B981;
+      box-shadow: 0 6px 16px rgba(2, 6, 23, 0.3);
+      text-align: left;
+      transition: transform 0.15s ease;
+    }
+
+    .review-item-card.wrong {
+      border-left-color: #EF4444;
+    }
+
+    .review-item-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .review-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .review-q-prompt {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0F172A;
+      margin-bottom: 6px;
+      word-break: break-word;
+    }
+
+    .review-jp-sub {
+      font-size: 0.78rem;
+      color: #475569;
+      background: #F8FAFC;
+      padding: 5px 8px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+
+    .review-ans-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .ans-pill-ok {
+      background: #ECFDF5;
+      color: #065F46;
+      padding: 3px 9px;
+      border-radius: 9999px;
+    }
+
+    .ans-pill-ng {
+      background: #FEF2F2;
+      color: #991B1B;
+      padding: 3px 9px;
+      border-radius: 9999px;
+    }
+
+    /* ==========================================================================
+       10. Step 5: Detailed Explanation Screen
+       ========================================================================== */
+    .detail-card {
+      background: #FFFFFF;
+      color: var(--text-primary);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 14px 32px rgba(2, 6, 23, 0.45);
+      margin-bottom: 16px;
+    }
+
+    .detail-prompt {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #0F172A;
+      margin: 10px 0;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    .detail-jp-box {
+      background: #F1F5F9;
+      border-left: 4px solid #4F46E5;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #1E293B;
+      margin-bottom: 12px;
+    }
+
+    .detail-exp-box {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: #1E293B;
+      white-space: pre-line;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-grid"></div>
+  </div>
+
+  <div id="app-shell" class="app-shell">
+    <!-- Persistent Header -->
+    <header class="app-header">
+      <div class="brand-group">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+        </div>
+        <div class="brand-titles">
+          <h1 class="brand-title">大学受験 英語4択マスター</h1>
+          <span class="brand-sub">English Mastery Atelier</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="btn-sound-toggle" type="button" class="icon-btn" title="効果音切替" aria-label="効果音切替">
+          <span id="sound-icon">🔊</span>
+        </button>
+        <button id="btn-home" type="button" class="icon-btn" title="最初の画面へ" aria-label="最初の画面へ">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         SCREEN 1: Category Selection (Circular Buttons)
+         ====================================================================== -->
+    <section id="screen-select" class="screen active" aria-label="分野選択">
+      <div class="step-header-row">
+        <span class="step-pill">
+          <span class="step-dots">
+            <span class="step-dot active"></span>
+            <span class="step-dot"></span>
+          </span>
+          <span>STEP 01 — CATEGORY</span>
+        </span>
+        <span class="count-badge-pill">
+          <span class="count-badge-dot"></span>
+          <span>全420問収録</span>
+        </span>
+      </div>
+
+      <div class="step1-hero">
+        <h2 class="step1-heading">学習する分野を選択</h2>
+        <p class="step1-sub">英単語160問・英文法100問・英熟語160問</p>
+      </div>
+
+      <div class="category-circle-grid" role="radiogroup" aria-label="出題分野">
+        <button type="button" class="cat-circle-btn selected" data-cat="all">
+          <span class="cat-check-badge">✓</span>
+          <span class="cat-count-badge" data-cat-count="all">（全420問）</span>
+          <span class="cat-icon-ring cat-icon-all">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+          </span>
+          <span class="cat-label-jp">全分野</span>
+          <span class="cat-label-en">ALL</span>
+        </button>
+
+        <button type="button" class="cat-circle-btn" data-cat="vocab">
+          <span class="cat-check-badge">✓</span>
+          <span class="cat-count-badge" data-cat-count="vocab">（全160問）</span>
+          <span class="cat-icon-ring cat-icon-vocab">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+          </span>
+          <span class="cat-label-jp">英単語</span>
+          <span class="cat-label-en">VOCAB</span>
+        </button>
+
+        <button type="button" class="cat-circle-btn" data-cat="grammar">
+          <span class="cat-check-badge">✓</span>
+          <span class="cat-count-badge" data-cat-count="grammar">（全100問）</span>
+          <span class="cat-icon-ring cat-icon-grammar">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+            </svg>
+          </span>
+          <span class="cat-label-jp">英文法</span>
+          <span class="cat-label-en">GRAMMAR</span>
+        </button>
+
+        <button type="button" class="cat-circle-btn" data-cat="idiom">
+          <span class="cat-check-badge">✓</span>
+          <span class="cat-count-badge" data-cat-count="idiom">（全160問）</span>
+          <span class="cat-icon-ring cat-icon-idiom">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+            </svg>
+          </span>
+          <span class="cat-label-jp">英熟語</span>
+          <span class="cat-label-en">IDIOM</span>
+        </button>
+      </div>
+
+      <div class="bottom-cta-wrap">
+        <button id="btn-to-step2" type="button" class="cta-pill-btn">
+          <span>次へ進む</span>
+          <span>➔</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 2: Minimal & Stylish Settings
+         ====================================================================== -->
+    <section id="screen-settings" class="screen" aria-label="設定">
+      <div class="step-header-row">
+        <span class="step-pill">
+          <span class="step-dots">
+            <span class="step-dot"></span>
+            <span class="step-dot active"></span>
+          </span>
+          <span>STEP 02 — SETTINGS</span>
+        </span>
+        <span id="badge-selected-cat" class="selected-cat-badge">📚 全分野</span>
+      </div>
+
+      <!-- Difficulty -->
+      <div class="settings-section">
+        <div class="section-divider-head">DIFFICULTY / 難易度</div>
+        <div class="diff-grid-top">
+          <button type="button" class="diff-card-btn" data-diff="basic">
+            <span class="diff-icon">🌱</span>
+            <span class="diff-jp">初級</span>
+            <span class="diff-capsule">BASIC</span>
+          </button>
+          <button type="button" class="diff-card-btn selected" data-diff="standard">
+            <span class="diff-icon">📘</span>
+            <span class="diff-jp">中級</span>
+            <span class="diff-capsule">STANDARD</span>
+          </button>
+          <button type="button" class="diff-card-btn" data-diff="advanced">
+            <span class="diff-icon">🔥</span>
+            <span class="diff-jp">上級</span>
+            <span class="diff-capsule">ADVANCED</span>
+          </button>
+        </div>
+        <div class="diff-grid-bot">
+          <button type="button" class="diff-card-btn" data-diff="master">
+            <span class="diff-icon">👹</span>
+            <span class="diff-jp">鬼</span>
+            <span class="diff-capsule">MASTER</span>
+          </button>
+          <button type="button" class="diff-card-btn" data-diff="mix">
+            <span class="diff-icon">🎯</span>
+            <span class="diff-jp">ミックス</span>
+            <span class="diff-capsule">MIX</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Time Limit -->
+      <div class="settings-section">
+        <div class="section-divider-head">TIME LIMIT / 制限時間</div>
+        <div class="segment-grid-2">
+          <button type="button" class="seg-pill-btn selected" data-time="15">⏱ 15秒</button>
+          <button type="button" class="seg-pill-btn" data-time="0">∞ なし</button>
+        </div>
+      </div>
+
+      <!-- Question Count -->
+      <div class="settings-section">
+        <div class="section-divider-head">QUESTIONS / 問題数</div>
+        <div class="segment-grid-4">
+          <button type="button" class="seg-pill-btn" data-count="5">5問</button>
+          <button type="button" class="seg-pill-btn selected" data-count="10">10問</button>
+          <button type="button" class="seg-pill-btn" data-count="15">15問</button>
+          <button type="button" class="seg-pill-btn" data-count="20">20問</button>
+        </div>
+      </div>
+
+      <div class="bottom-cta-wrap">
+        <button id="btn-back-step1" type="button" class="back-pill-btn">← 戻る</button>
+        <button id="btn-start-quiz" type="button" class="cta-pill-btn">
+          <span>クイズを開始</span>
+          <span>➔</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 3: Zero-Scroll 100dvh Quiz Screen
+         ====================================================================== -->
+    <section id="screen-quiz" class="screen" aria-label="クイズ">
+      <div class="quiz-top-meta">
+        <span id="quiz-progress-text" class="quiz-progress-text">第 1 / 10 問</span>
+        <span id="quiz-streak-pill" class="quiz-streak-pill">🔥 0 連続正解</span>
+      </div>
+
+      <div id="timer-track" class="timer-track">
+        <div id="timer-fill" class="timer-fill"></div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-card-header">
+          <div class="q-badges">
+            <span id="q-cat-tag" class="q-tag">英単語</span>
+            <span id="q-diff-tag" class="q-tag q-tag-diff">中級</span>
+          </div>
+          <button id="btn-speak-grammar" type="button" class="speak-circle-btn" title="英語を発音" aria-label="英語を発音" style="display: none;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div id="q-content-area"></div>
+      </div>
+
+      <div id="choices-list" class="choices-list"></div>
+
+      <div id="quiz-bottom-bar" class="quiz-bottom-bar">
+        <span id="bar-status-msg" class="bar-status-msg">4つの選択肢から1つを選んでください</span>
+        <button id="btn-next-question" type="button" class="next-q-btn">
+          <span id="next-btn-label">次の問題へ</span>
+          <span>➔</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 4: Result & Review List
+         ====================================================================== -->
+    <section id="screen-result" class="screen" aria-label="結果発表">
+      <div class="result-hero-card">
+        <div id="result-rank" class="rank-badge-circle">S</div>
+        <h2 id="result-headline" class="result-title">お疲れさまでした！</h2>
+        <div class="result-metrics-grid">
+          <div class="metric-box">
+            <div class="metric-label">正答数 / 正答率</div>
+            <div id="metric-accuracy" class="metric-value">10 / 10 (100%)</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">最大連続正解</div>
+            <div id="metric-streak" class="metric-value">🔥 10 連続</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-header-row">
+        <h3 class="review-heading">今回の解答一覧（タップで解説）</h3>
+        <div class="filter-tabs">
+          <button type="button" class="filter-tab-btn active" data-filter="all">すべて</button>
+          <button type="button" class="filter-tab-btn" data-filter="wrong">間違えた問題</button>
+        </div>
+      </div>
+
+      <div id="review-list" class="review-list"></div>
+
+      <div class="bottom-cta-wrap">
+        <button id="btn-retry-same" type="button" class="back-pill-btn">もう一度挑戦</button>
+        <button id="btn-finish-home" type="button" class="cta-pill-btn">
+          <span>分野選択へ戻る</span>
+          <span>➔</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 5: Detailed Explanation
+         ====================================================================== -->
+    <section id="screen-detail" class="screen" aria-label="詳しい解説">
+      <div class="detail-card">
+        <div class="q-card-header">
+          <div class="q-badges">
+            <span id="detail-cat-tag" class="q-tag">英単語</span>
+            <span id="detail-diff-tag" class="q-tag q-tag-diff">中級</span>
+          </div>
+          <button id="btn-speak-detail" type="button" class="speak-circle-btn" title="英語を発音" aria-label="英語を発音">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div id="detail-prompt" class="detail-prompt"></div>
+        <div id="detail-jp-box" class="detail-jp-box" style="display: none;"></div>
+        <div id="detail-ans-row" class="review-ans-row"></div>
+        <div id="detail-exp-box" class="detail-exp-box"></div>
+      </div>
+
+      <div class="bottom-cta-wrap">
+        <button id="btn-back-result" type="button" class="cta-pill-btn">
+          <span>← 解答一覧へ戻る</span>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ========================================================================
+         1. Question Database (420 Questions: Vocab 160 / Grammar 100 / Idiom 160)
+         Format: [category, difficulty, prompt, correctChoice, d1, d2, d3, explanation, jpTranslation]
+         ======================================================================== */
+      const RAW_QUESTIONS = [
+        /* --- 英単語：初級 (40問) --- */
+        ["vocab", "basic", "abandon", "捨てる・断念する", "獲得する・手に入れる", "吸収する・夢中にさせる", "賞賛する・感心する", "【動詞】見捨てる、断念する（＝give up）。名詞形は abandonment。\n例文：They had to abandon the climb because of the heavy snow.（大雪のため彼らは登山を断念しなければならなかった。）", ""],
+        ["vocab", "basic", "ability", "能力・才能", "責任・義務", "機会・好機", "態度・姿勢", "【名詞】能力、才能（have the ability to do）。形容詞は able。\n例文：She has the ability to speak four languages fluently.（彼女には4か国語を流暢に話す能力がある。）", ""],
+        ["vocab", "basic", "absorb", "吸収する・夢中にさせる", "観察する・守る", "保存する・維持する", "解決する・決心する", "【動詞】吸収する、心を奪う（be absorbed in ～：〜に夢中である）。\n例文：Plants absorb carbon dioxide from the air.（植物は空気中から二酸化炭素を吸収する。）", ""],
+        ["vocab", "basic", "accept", "受け入れる・承諾する", "期待する・予期する", "除外する・〜を除いて", "疑う・疑問に思う", "【動詞】受け入れる、承諾する。except（〜を除いて）とスペル・意味を区別。\n例文：He gladly accepted the invitation to the conference.（彼は学会への招待を喜んで受け入れた。）", ""],
+        ["vocab", "basic", "achieve", "達成する・成し遂げる", "欺く・だます", "受け取る・受信する", "信じる・思う", "【動詞】努力して達成する、成し遂げる（＝accomplish）。名詞形は achievement。\n例文：You can achieve your goals if you work steadily.（着実に努力すれば目標を達成することができる。）", ""],
+        ["vocab", "basic", "acquire", "習得する・獲得する", "要求する・必要とする", "尋ねる・問い合わせる", "引退する・退く", "【動詞】努力や経験によって身につける、獲得する。名詞形は acquisition。\n例文：It takes time to acquire a good command of English.（英語を自由に操る力を身につけるには時間がかかる。）", ""],
+        ["vocab", "basic", "adapt", "適応する・適合させる", "採用する・養子にする", "崇拝する・大好きである", "調整する・合わせる", "【動詞】環境などに適応する（adapt to ～）。adopt（採用する）と母音1字違いなので注意。\n例文：Animals must adapt to changes in their environment.（動物は環境の変化に適応しなければならない。）", ""],
+        ["vocab", "basic", "adequate", "十分な・適切な", "正確な・精密な", "古代の・昔の", "高度な・先進的な", "【形容詞】十分な、適切な（＝sufficient）。対義語は inadequate。\n例文：Make sure you get adequate sleep before the exam.（試験前には十分な睡眠をとるようにしなさい。）", ""],
+        ["vocab", "basic", "adjust", "調整する・順応する", "賞賛する・感心する", "認める・入場を許す", "前進する・進歩する", "【動詞】調整する、順応する（adjust to ～）。名詞形は adjustment。\n例文：It took a few days for my eyes to adjust to the dark.（目が暗闇に慣れるのに数日かかった。）", ""],
+        ["vocab", "basic", "admire", "賞賛する・感心する", "認める・白状する", "忠告する・助言する", "宣伝する・広告する", "【動詞】賞賛する、敬服する（admire O for ～）。名詞形は admiration。\n例文：I really admire her courage and determination.（私は彼女の勇気と決断力に本当に感心する。）", ""],
+        ["vocab", "basic", "admit", "認める・入場を許す", "提出する・服従する", "省略する・省く", "許可する・許す", "【動詞】事実・誤りなどを認める（admit doing）、入場を許す。名詞形は admission。\n例文：He finally admitted making a serious mistake.（彼はついに重大な間違いを犯したことを認めた。）", ""],
+        ["vocab", "basic", "adopt", "採用する・養子にする", "適応する・適合させる", "魅了する・うっとりさせる", "捨てる・放棄する", "【動詞】方針・方法を採用する、養子にする。名詞形は adoption。\n例文：The company decided to adopt a new marketing strategy.（その会社は新しい販売戦略を採用することに決めた。）", ""],
+        ["vocab", "basic", "advance", "前進・進歩する", "利点・有利", "冒険・危険", "忠告・助言", "【名詞/動詞】前進、進歩（in advance：前もって）。形容詞は advanced。\n例文：Please let me know in advance if you cannot attend.（出席できない場合は前もってお知らせください。）", ""],
+        ["vocab", "basic", "afford", "〜する余裕がある", "提供する・申し出る", "避ける・回避する", "影響を与える", "【動詞】金銭的・時間的な余裕がある（can afford to do）。\n例文：We cannot afford to waste any more time.（これ以上時間を無駄にする余裕はない。）", ""],
+        ["vocab", "basic", "ambition", "野心・大望", "雰囲気・大気", "曖昧さ・不明瞭", "量・総額", "【名詞】大望、向上心、野心。形容詞は ambitious。\n例文：Her greatest ambition is to become a heart surgeon.（彼女の最大の夢は心臓外科医になることだ。）", ""],
+        ["vocab", "basic", "ancient", "古代の・大昔の", "現代の・近代の", "心配して・切望して", "年次・毎年の", "【形容詞】古代の、大昔の。対義語は modern。\n例文：Rome is famous for its ancient ruins and history.（ローマは古代の遺跡と歴史で有名だ。）", ""],
+        ["vocab", "basic", "announce", "発表する・知らせる", "発音する", "非難する・告発する", "諦める・放棄する", "【動詞】公式に発表する、アナウンスする。名詞形は announcement。\n例文：The winner of the contest will be announced tomorrow.（コンテストの優勝者は明日発表される。）", ""],
+        ["vocab", "basic", "anxious", "心配して・切望して", "好奇心の強い", "熱心な・意欲的な", "怒った・腹を立てた", "【形容詞】心配して（be anxious about ～）、切望して（be anxious to do）。\n例文：Parents are naturally anxious about their children's safety.（親は当然ながら子供の安全を心配するものだ。）", ""],
+        ["vocab", "basic", "apparent", "明らかな・見かけの", "透明な・透き通った", "現在の・出席して", "適切な・ふさわしい", "【形容詞】明白な（＝obvious）、表面上の。副詞は apparently。\n例文：It soon became apparent that we had lost our way.（私たちが道に迷ったことはすぐに明らかになった。）", ""],
+        ["vocab", "basic", "approach", "近づく・取り組む・方法", "承認する・賛成する", "感謝する・理解する", "現れる・〜のように見える", "【動詞/名詞】近づく、問題に取り組む、アプローチ・方法。\n例文：Winter is approaching, and the days are getting shorter.（冬が近づいており、日が短くなってきている。）", ""],
+        ["vocab", "basic", "appropriate", "適切な・ふさわしい", "おおよその・概算の", "感謝している", "熱心な・熱狂的な", "【形容詞】状況に適切な、ふさわしい（＝suitable）。対義語は inappropriate。\n例文：Please wear appropriate clothing for the formal ceremony.（公式の式典にふさわしい服装を着用してください。）", ""],
+        ["vocab", "basic", "approve", "賛成する・承認する", "証明する・立証する", "改善する・向上する", "取り除く・排除する", "【動詞】賛成する（approve of ～）、公式に承認する。名詞形は approval。\n例文：My parents did not approve of my plan at first.（両親は最初は私の計画に賛成しなかった。）", ""],
+        ["vocab", "basic", "arrange", "手配する・並べる", "到着する・着く", "起こる・生じる", "逮捕する・止める", "【動詞】手配する、段取りをつける、整理して並べる。名詞形は arrangement。\n例文：I will arrange for a taxi to pick you up at the hotel.（ホテルまで迎えに行くタクシーを手配します。）", ""],
+        ["vocab", "basic", "confidence", "自信・信頼", "秘密・機密", "混乱・困惑", "紛争・対立", "【名詞】自信、信頼（have confidence in ～）。形容詞は confident。\n例文：She answered the question with confidence.（彼女は自信を持ってその質問に答えた。）", ""],
+        ["vocab", "basic", "consume", "消費する・食べ尽くす", "仮定する・思い込む", "再開する・取り戻す", "節約する・保護する", "【動詞】消費する、使い果たす。名詞形は consumer（消費者）。\n例文：Modern cars consume less fuel than older models.（現代の車は旧型よりも燃料の消費が少ない。）", ""],
+        ["vocab", "basic", "confirm", "確認する・裏付ける", "閉じ込める・制限する", "混乱させる・困惑させる", "適合する・従う", "【動詞】確認する、裏付ける、確定する。名詞形は confirmation。\n例文：Please confirm your reservation by email.（メールで予約を確認してください。）", ""],
+        ["vocab", "basic", "consequence", "結果・重大性", "良心・道徳心", "意識・自覚", "連続・順序", "【名詞】結果、帰結、重大性。as a consequence（その結果）。\n例文：Every action has its own consequence.（すべての行動にはそれぞれの結果が伴う。）", ""],
+        ["vocab", "basic", "considerable", "かなりの・相当な", "思いやりのある", "考慮中の", "一貫した", "【形容詞】かなりの、相当な（量・程度が大きい）。considerate（思いやりのある）と区別。\n例文：The project required a considerable amount of time and money.（その計画にはかなりの時間と費用が必要だった。）", ""],
+        ["vocab", "basic", "constant", "絶え間ない・一定の", "即座の・瞬時の", "遠い・はるかな", "満足した・納得した", "【形容詞】絶え間ない、一定の、不変の。副詞は constantly。\n例文：The machine requires constant maintenance.（その機械は絶え間ない保守点検を必要とする。）", ""],
+        ["vocab", "basic", "construct", "建設する・組み立てる", "破壊する・壊す", "指示する・指導する", "妨害する・遮る", "【動詞】建設する、構築する（＝build）。対義語は destroy。\n例文：They plan to construct a new bridge across the bay.（彼らは湾に新しい橋を建設する計画だ。）", ""],
+        ["vocab", "basic", "content", "満足して・内容", "軽蔑して・見下して", "競争して・張り合って", "同意して・賛成して", "【形容詞/名詞】満足して（be content with ～）、内容、目次。\n例文：She seemed completely content with the exam results.（彼女は試験結果に完全に満足しているようだった。）", ""],
+        ["vocab", "basic", "contribute", "貢献する・寄付する", "分配する・流通させる", "帰する・せいにする", "賛辞を贈る", "【動詞】貢献する、寄付する、一因となる（contribute to ～）。\n例文：Everyone should contribute to protecting the environment.（誰もが環境保護に貢献すべきだ。）", ""],
+        ["vocab", "basic", "convince", "確信させる・納得させる", "打ち負かす・征服する", "閉じ込める・制限する", "伝える・運ぶ", "【動詞】確信させる、納得させる（convince O of ～ / that ...）。\n例文：I tried to convince him of my innocence.（私は彼に自分の無実を納得させようとした。）", ""],
+        ["vocab", "basic", "crucial", "極めて重要な・決定的な", "残酷な・無慈悲な", "好奇心の強い", "壊れやすい・もろい", "【形容詞】極めて重要な、決定的な（＝vital, critical）。\n例文：Good communication is crucial to the success of any team.（良好な意思疎通はどんなチームの成功にも極めて重要だ。）", ""],
+        ["vocab", "basic", "decade", "10年間", "100年間（1世紀）", "衰退・減少", "装飾・飾り", "【名詞】10年間。100年間は century。\n例文：The city has changed dramatically over the past decade.（その都市は過去10年間で劇的に変化した。）", ""],
+        ["vocab", "basic", "decline", "減少する・断る・衰退する", "傾ける・横たわる", "宣言する・布告する", "決定する・決める", "【動詞/名詞】減少する、衰退する、丁寧に断る（＝refuse）。\n例文：The population of the town has steadily declined.（その町の人口は着実に減少している。）", ""],
+        ["vocab", "basic", "demonstrate", "実証する・実演する", "支配する・統治する", "飾る・装飾する", "悪化させる・損なう", "【動詞】実証する、実演する、デモ行進をする。\n例文：The experiment clearly demonstrated the theory.（その実験はその理論を明確に実証した。）", ""],
+        ["vocab", "basic", "deserve", "〜に値する", "観察する・守る", "保存する・維持する", "予約する・確保する", "【動詞】（賞賛・罰・待遇などに）値する、ふさわしい。\n例文：After working so hard, you deserve a long vacation.（これほど一生懸命働いたのだから、君は長い休暇をとるに値する。）", ""],
+        ["vocab", "basic", "determine", "決定する・決心する", "悪化させる・低下させる", "制限する・限定する", "終える・終了する", "【動詞】決定する、決心する（be determined to do）。\n例文：Your attitude will determine your future success.（あなたの姿勢が将来の成功を決定づけるだろう。）", ""],
+        ["vocab", "basic", "domestic", "国内の・家庭の", "外国の・海外の", "劇的な・目覚ましい", "支配的な・有力な", "【形容詞】国内の、家庭の、飼いならされた。対義語は foreign / international。\n例文：Domestic flights are often cheaper if booked early.（国内線の航空券は早めに予約すると安くなることが多い。）", ""],
+
+        /* --- 英単語：中級 (40問) --- */
+        ["vocab", "standard", "abundant", "豊富な・たくさんの", "不足した・乏しい", "放棄された・見捨てられた", "異常な・変則的な", "【形容詞】豊富な、あり余るほどの（＝plentiful）。名詞形は abundance。\n例文：The region has an abundant supply of clean water.（その地域にはきれいな水が豊富に供給されている。）", ""],
+        ["vocab", "standard", "accelerate", "加速する・促進する", "減速する・遅らせる", "祝福する・祝う", "蓄積する・ためる", "【動詞】速度を上げる、進行を促進する。対義語は decelerate。\n例文：New technologies have accelerated the pace of globalization.（新技術がグローバル化のペースを加速させた。）", ""],
+        ["vocab", "standard", "accommodate", "収容する・宿泊させる・適応させる", "伴う・同行する", "達成する・成し遂げる", "非難する・告発する", "【動詞】収容できる、宿泊させる、要望に応じる。名詞形は accommodation。\n例文：This conference hall can accommodate up to five hundred people.（この会議場は最大500人を収容できる。）", ""],
+        ["vocab", "standard", "accumulate", "蓄積する・たまる", "刺激する・活性化する", "模倣する・真似る", "計算する・算出する", "【動詞】徐々に蓄積する、集める。名詞形は accumulation。\n例文：Dust quickly accumulates on shelves if you don't clean regularly.（定期的に掃除しないと棚にすぐにほこりがたまる。）", ""],
+        ["vocab", "standard", "accurate", "正確な・的確な", "曖昧な・ぼんやりした", "十分な・適切な", "古代の・大昔の", "【形容詞】誤差のない、正確な（＝exact, precise）。名詞形は accuracy。\n例文：The weather forecast turned out to be remarkably accurate.（天気予報は驚くほど正確だったことが分かった。）", ""],
+        ["vocab", "standard", "acknowledge", "認める・感謝の意を表す", "無視する・軽視する", "獲得する・習得する", "知らせる・通知する", "【動詞】事実・存在を認める、受領や感謝を伝える。名詞形は acknowledgment。\n例文：He acknowledged that the decision had been a mistake.（彼はその決定が間違いであったことを認めた。）", ""],
+        ["vocab", "standard", "adjacent", "隣接した・すぐ隣の", "遠く離れた・遠隔の", "反対側の・向かい合った", "適切な・妥当な", "【形容詞】隣接した、すぐ近くの（adjacent to ～）。\n例文：Our hotel was adjacent to the central train station.（私たちのホテルは中央駅に隣接していた。）", ""],
+        ["vocab", "standard", "advocate", "主張する・擁護する・支持者", "批判する・反対する", "放棄する・捨てる", "予測する・予言する", "【動詞/名詞】公に主張する、支持する、擁護者。\n例文：Many doctors advocate regular exercise for preventing heart disease.（多くの医師が心臓病予防のために定期的な運動を推奨している。）", ""],
+        ["vocab", "standard", "allocate", "割り当てる・配分する", "配置する・位置を特定する", "移転する・引っ越す", "軽減する・和らげる", "【動詞】予算・時間・資源などを割り当てる。名詞形は allocation。\n例文：The government decided to allocate more funds to education.（政府は教育により多くの資金を割り当てることに決めた。）", ""],
+        ["vocab", "standard", "ambiguous", "曖昧な・多義的な", "明白な・はっきりした", "野心的な・意欲的な", "壮大な・豪華な", "【形容詞】二通り以上に解釈できる、曖昧な（＝vague）。名詞形は ambiguity。\n例文：His reply was deliberately ambiguous so as not to offend anyone.（彼の返答は誰の気分も害さないよう意図的に曖昧だった。）", ""],
+        ["vocab", "standard", "anticipate", "予期する・楽しみに待つ", "参加する・関与する", "躊躇する・ためらう", "感謝する・評価する", "【動詞】前もって予期する、期待する（anticipate doing）。名詞形は anticipation。\n例文：We anticipate a sharp increase in demand next month.（来月は需要が急増すると予想している。）", ""],
+        ["vocab", "standard", "arbitrary", "任意の・独断的な", "論理的な・合理的な", "一時的な・仮の", "必須の・義務的な", "【形容詞】根拠のない、気まぐれな、独断的な。\n例文：The rules seemed completely arbitrary and unfair to the students.（その規則は生徒たちにとって全く独断的で不公平に思えた。）", ""],
+        ["vocab", "standard", "attribute", "〜のせいにする・帰する・特質", "貢献する・寄付する", "分配する・配る", "引きつける・魅了する", "【動詞/名詞】AをBの結果と考える（attribute A to B）、特質・属性。\n例文：She attributes her success to hard work and supportive mentors.（彼女は自分の成功を努力と支えてくれた指導者のおかげだと考えている。）", ""],
+        ["vocab", "standard", "coherent", "首尾一貫した・筋の通った", "矛盾した・支離滅裂な", "固有の・生来の", "粘着性の・くっつく", "【形容詞】論理が首尾一貫した、分かりやすい（＝consistent, logical）。\n例文：He presented a clear and coherent argument during the debate.（彼は討論の中で明快で首尾一貫した主張を展開した。）", ""],
+        ["vocab", "standard", "coincide", "同時に起こる・一致する", "衝突する・ぶつかる", "協力する・共同する", "妥協する・歩み寄る", "【動詞】時期が重なる、意見などが一致する（coincide with ～）。\n例文：My vacation happens to coincide with yours this summer.（今年の夏、私の休暇はたまたまあなたの休暇と重なっている。）", ""],
+        ["vocab", "standard", "compel", "強いる・余儀なくさせる", "禁止する・妨げる", "駆り立てる・推進する", "払い戻す・補償する", "【動詞】やむを得ず〜させる（compel O to do＝force O to do）。\n例文：Heavy rain compelled us to cancel the outdoor concert.（大雨のため私たちは野外コンサートを中止せざるを得なかった。）", ""],
+        ["vocab", "standard", "compensate", "補償する・埋め合わせる", "競争する・張り合う", "集中する・専念する", "不平を言う・苦情を述べる", "【動詞】損失を補償する、欠点を補う（compensate for ～）。名詞は compensation。\n例文：Nothing can compensate for the loss of a loved one.（愛する人を失った悲しみを埋め合わせられるものは何もない。）", ""],
+        ["vocab", "standard", "comprehensive", "包括的な・総合的な", "理解できる・分かりやすい", "圧縮された・要約された", "競争的な・負けず嫌いな", "【形容詞】広範囲を網羅した、包括的な。comprehensible（理解可能な）と区別。\n例文：The report offers a comprehensive analysis of global climate trends.（その報告書は世界の気候傾向に関する包括的な分析を提供している。）", ""],
+        ["vocab", "standard", "compromise", "妥協する・折衷案", "約束する・誓う", "構成する・成り立つ", "軽蔑する・見下す", "【動詞/名詞】互いに譲歩して妥協する、妥協案。\n例文：Both sides had to compromise in order to reach an agreement.（合意に達するために双方が妥協しなければならなかった。）", ""],
+        ["vocab", "standard", "conceal", "隠す・秘密にする", "明らかにする・暴露する", "キャンセルする・取り消す", "心配する・関係する", "【動詞】意図的に隠す、秘密にする（＝hide）。対義語は reveal。\n例文：She tried hard to conceal her disappointment from her friends.（彼女は友人たちに失望を悟られまいと必死に隠した。）", ""],
+        ["vocab", "standard", "conceive", "思いつく・心に抱く", "欺く・だます", "受け取る・受信する", "知覚する・気づく", "【動詞】考え・計画などを思いつく（conceive of ～）、想像する。\n例文：It is hard to conceive of a world without smartphones today.（今日ではスマートフォンのない世界を想像するのは難しい。）", ""],
+        ["vocab", "standard", "contemporary", "現代の・同時代の", "一時的な・仮の", "軽蔑的な・見下した", "熟考する・瞑想的な", "【形容詞/名詞】現代の（＝modern）、同時代の、同時代人。\n例文：The museum exhibits both ancient sculptures and contemporary art.（その博物館は古代彫刻と現代美術の両方を展示している。）", ""],
+        ["vocab", "standard", "contradict", "矛盾する・反論する", "予測する・予言する", "貢献する・寄付する", "契約する・縮小する", "【動詞】発言・事実と矛盾する、真っ向から否定する。名詞は contradiction。\n例文：His actions often contradict what he says in public.（彼の行動はしばしば公の場で言っていることと矛盾する。）", ""],
+        ["vocab", "standard", "deliberate", "故意の・慎重な", "偶然の・思いがけない", "繊細な・壊れやすい", "絶望的な・必死の", "【形容詞/動詞】故意の、意図的な（＝intentional）、慎重な、熟考する。\n例文：It was a deliberate attempt to mislead the public.（それは大衆を誤導しようとする意図的な試みだった。）", ""],
+        ["vocab", "standard", "deteriorate", "悪化する・低下する", "決定する・決心する", "飾る・装飾する", "実証する・デモをする", "【動詞】悪化する、低下する（＝worsen）。対義語は improve。\n例文：Relations between the two countries deteriorated rapidly.（両国間の関係は急速に悪化した。）", ""],
+        ["vocab", "standard", "diminish", "減少する・弱まる", "拡大する・増大する", "区別する・見分ける", "終了する・終わる", "【動詞】減少する、縮小する、弱まる（＝decrease, lessen）。\n例文：Nothing could diminish her enthusiasm for music.（彼女の音楽に対する情熱を弱めるものは何もなかった。）", ""],
+        ["vocab", "standard", "distinguish", "区別する・見分ける", "消す・鎮火する", "配布する・配る", "歪める・曲解する", "【動詞】区別する、見分ける（distinguish A from B）。\n例文：It is difficult to distinguish twins from each other.（双子を互いに見分けるのは難しい。）", ""],
+        ["vocab", "standard", "elaborate", "精巧な・詳しく述べる", "単純な・簡素な", "協力する・共同する", "解放する・自由にする", "【形容詞/動詞】精巧な、手の込んだ、詳しく説明する（elaborate on ～）。\n例文：They prepared an elaborate plan for the anniversary event.（彼らは記念行事のために精巧な計画を準備した。）", ""],
+        ["vocab", "standard", "eliminate", "取り除く・排除する", "照らす・明らかにする", "模倣する・真似る", "移住する・渡来する", "【動詞】取り除く、排除する、根絶する（＝remove, get rid of）。\n例文：We must eliminate unnecessary expenses to save money.（貯金するために不要な出費を排除しなければならない。）", ""],
+        ["vocab", "standard", "emerge", "現れる・浮上する", "沈む・没頭する", "緊急事態になる", "合併する・融合する", "【動詞】現れる、浮かび上がる、明らかになる（＝appear）。\n例文：New facts emerged during the investigation.（調査の過程で新たな事実が浮かび上がった。）", ""],
+        ["vocab", "standard", "emphasize", "強調する・重視する", "共感する・同情する", "分析する・解析する", "批判する・非難する", "【動詞】強調する、重視する（＝stress, highlight）。名詞は emphasis。\n例文：The teacher emphasized the importance of daily review.（先生は毎日の復習の重要性を強調した。）", ""],
+        ["vocab", "standard", "encounter", "遭遇する・直面する", "励ます・勇気づける", "囲む・同封する", "耐える・我慢する", "【動詞/名詞】思いがけず遭遇する、困難に直面する、出会い。\n例文：We encountered several unexpected problems on the trip.（旅行中にいくつか予期せぬ問題に遭遇した。）", ""],
+        ["vocab", "standard", "enhance", "高める・向上させる", "減らす・損なう", "魅了する・うっとりさせる", "強化する・強制する", "【動詞】質・価値・魅力などを高める、向上させる（＝improve, boost）。\n例文：Good lighting can greatly enhance the atmosphere of a room.（良い照明は部屋の雰囲気を大いに高めることができる。）", ""],
+        ["vocab", "standard", "equivalent", "同等の・相当するもの", "曖昧な・多義的な", "不平等な・異なる", "雄弁な・説得力のある", "【形容詞/名詞】同等の、等価の（be equivalent to ～）、相当するもの。\n例文：One mile is roughly equivalent to 1.6 kilometers.（1マイルはおおよそ1.6キロメートルに相当する。）", ""],
+        ["vocab", "standard", "exaggerate", "誇張する・大げさに言う", "過小評価する", "悪化させる・怒らせる", "徹底的に調べる", "【動詞】誇張する、大げさに言う（＝overstate）。名詞は exaggeration。\n例文：He tends to exaggerate his achievements when telling stories.（彼は話をするとき自分の業績を誇張する傾向がある。）", ""],
+        ["vocab", "standard", "fluctuate", "変動する・上下する", "安定する・固定する", "繁栄する・栄える", "躊躇する・ためらう", "【動詞】価格・気温・数値などが絶えず変動する、上下する。\n例文：Stock prices fluctuate daily depending on market conditions.（株価は市場の状況に応じて日々変動する。）", ""],
+        ["vocab", "standard", "fundamental", "基本的な・根本的な", "表面的な・些細な", "一時的な・仮の", "贅沢な・豪華な", "【形容詞】基本的な、根本的な、不可欠な（＝basic, essential）。\n例文：Freedom of speech is a fundamental human right.（言論の自由は基本的人権である。）", ""],
+        ["vocab", "standard", "genuine", "本物の・心からの", "偽物の・人工の", "寛大な・気前の良い", "天才的な・独創的な", "【形容詞】本物の、真の（＝authentic）、誠実な、心からの。\n例文：Is this painting a genuine work by Van Gogh?（この絵画はゴッホの真作ですか。）", ""],
+        ["vocab", "standard", "inevitable", "避けられない・必然的な", "避けられる・任意の", "目に見えない・透明な", "不変の・一定の", "【形容詞】避けられない、必然的な（＝unavoidable）。副詞は inevitably。\n例文：Change is an inevitable part of growing up.（変化は成長する上で避けられない一部である。）", ""],
+        ["vocab", "standard", "reluctant", "気が進まない・しぶしぶの", "熱心な・意欲的な", "関連のある・適切な", "信頼できる・頼りになる", "【形容詞】気が進まない、しぶしぶの（be reluctant to do）。\n例文：She was reluctant to admit that she had made a mistake.（彼女は自分が間違いを犯したことを認めるのに気が進まなかった。）", ""],
+
+        /* --- 英単語：上級 (40問) --- */
+        ["vocab", "advanced", "alleviate", "軽減する・和らげる", "悪化させる・深刻にする", "疎外する・遠ざける", "割り当てる・配分する", "【動詞】痛み・苦痛・問題などを和らげる、軽減する（＝relieve, ease）。\n例文：The new medicine helped alleviate her chronic headaches.（その新しい薬は彼女の慢性的な頭痛を和らげるのに役立った。）", ""],
+        ["vocab", "advanced", "ameliorate", "改善する・良くする", "悪化させる・損なう", "暗記する・記憶する", "衰退する・消滅する", "【動詞】悪い状態や環境を改善する、向上させる（＝improve）。\n例文：Reforms were introduced to ameliorate working conditions in factories.（工場の労働条件を改善するために改革が導入された。）", ""],
+        ["vocab", "advanced", "anomaly", "異常・変則・例外", "匿名・無名", "類似・類推", "自律・自治", "【名詞】通常の規則や基準から外れた異常、変則（＝irregularity）。\n例文：Scientists are investigating an unexplained anomaly in the climate data.（科学者たちは気候データに見られる説明のつかない異常値を調査している。）", ""],
+        ["vocab", "advanced", "appease", "なだめる・要求を満たす", "挑発する・怒らせる", "現れる・出現する", "訴える・懇願する", "【動詞】怒りや不満をなだめる、要求に応じて懐柔する（＝pacify, soothe）。\n例文：The company offered a full refund to appease the angry customers.（その会社は怒った顧客をなだめるために全額返金を申し出た。）", ""],
+        ["vocab", "advanced", "arduous", "骨の折れる・困難な", "容易な・楽な", "熱烈な・燃えるような", "乾燥した・不毛の", "【形容詞】多大な労力を要する、骨の折れる（＝strenuous, grueling）。\n例文：Climbing the steep peak was an arduous journey for the team.（その急峻な山頂に登ることはチームにとって骨の折れる旅だった。）", ""],
+        ["vocab", "advanced", "assimilate", "同化する・吸収する", "孤立させる・分離する", "模倣する・真似る", "組み立てる・集合する", "【動詞】知識や文化を吸収・同化する（assimilate into ～）。\n例文：It takes time for immigrants to assimilate into a new culture.（移民が新しい文化に溶け込むには時間がかかる。）", ""],
+        ["vocab", "advanced", "austere", "厳格な・質素な・飾りのない", "豪華な・贅沢な", "寛大な・甘い", "陽気な・華やかな", "【形容詞】道徳や生活が厳格な、装飾のない質素な（＝strict, plain）。\n例文：The monks lived an austere life in the mountain monastery.（修道士たちは山の修道院で質素で厳格な生活を送っていた。）", ""],
+        ["vocab", "advanced", "benevolent", "慈悲深い・親切な", "悪意のある・意地悪な", "無関心な・冷淡な", "利己的な・自分勝手な", "【形容詞】思いやりがあり慈悲深い（bene＝良い＋vol＝意志）。対義語は malevolent。\n例文：A benevolent donor funded the construction of the new children's library.（慈悲深い寄付者が新しい児童図書館の建設に資金を提供した。）", ""],
+        ["vocab", "advanced", "candid", "率直な・腹蔵のない", "不誠実な・偽りの", "慎重な・用心深い", "控えめな・内気な", "【形容詞】隠し立てせず率直な、正直な（＝frank, outspoken）。\n例文：I appreciate your candid feedback on my presentation.（私のプレゼンに対するあなたの率直な意見に感謝します。）", ""],
+        ["vocab", "advanced", "clandestine", "秘密の・内密の", "公然の・公開の", "合法的な・正当な", "偶然の・偶発的な", "【形容詞】秘密裏に行われる、内密の（＝secret, covert）。\n例文：The two leaders held a clandestine meeting to negotiate peace.（両指導者は和平交渉のため秘密会談を開いた。）", ""],
+        ["vocab", "advanced", "complacent", "自己満足した・油断した", "不満を抱いた・批判的な", "従順な・素直な", "複雑な・入り組んだ", "【形容詞】現状に満足して努力や警戒を怠る、自己満足した。\n例文：We must not become complacent after winning a single match.（1試合勝ったくらいで自己満足して油断してはならない。）", ""],
+        ["vocab", "advanced", "corroborate", "裏付ける・確証する", "反証する・否定する", "協力する・共同する", "腐敗させる・堕落させる", "【動詞】証言や理論を新たな証拠で裏付ける（＝confirm, substantiate）。\n例文：Several witnesses corroborated the driver's account of the accident.（数人の目撃者がその事故に関する運転手の説明を裏付けた。）", ""],
+        ["vocab", "advanced", "cursory", "ざっとした・表面的な", "徹底的な・綿密な", "呪われた・不運な", "好奇心の強い", "【形容詞】急いでいて表面的な、ざっと目を通しただけの（＝superficial）。\n例文：Even a cursory glance at the report reveals several major flaws.（その報告書にざっと目を通すだけでもいくつかの大きな欠陥がわかる。）", ""],
+        ["vocab", "advanced", "deleterious", "有害な・有毒な", "有益な・健康的な", "美味しい・風味豊かな", "意図的な・計画的な", "【形容詞】健康や環境に有害な、悪影響を及ぼす（＝harmful, detrimental）。\n例文：Excessive screen time can have deleterious effects on sleep quality.（過度なスクリーン視聴時間は睡眠の質に有害な影響を及ぼし得る。）", ""],
+        ["vocab", "advanced", "discrepancy", "食い違い・矛盾", "一致・調和", "裁量・慎重さ", "差別・区別", "【名詞】数字や証言などの食い違い、不一致（＝inconsistency）。\n例文：Accountants found a large discrepancy between the two financial records.（会計士たちは2つの財務記録の間に大きな食い違いを発見した。）", ""],
+        ["vocab", "advanced", "elusive", "捕らえにくい・理解しにくい", "明白な・分かりやすい", "幻想的な・錯覚の", "排他的な・独占的な", "【形容詞】つかみどころがない、言葉で表現しにくい（＝evasive）。\n例文：A lasting solution to the conflict has proven elusive.（その紛争に対する恒久的な解決策は依然として見出しにくい。）", ""],
+        ["vocab", "advanced", "emulate", "見習う・競争して真似る", "軽蔑する・見下す", "根絶する・一掃する", "発散する・放射する", "【動詞】優れた手本を見習う、追いつこうと真似る（＝imitate, rival）。\n例文：Young athletes often try to emulate their Olympic heroes.（若いアスリートたちはしばしばオリンピックの英雄たちを見習おうとする。）", ""],
+        ["vocab", "advanced", "ephemeral", "つかの間の・短命な", "永遠の・不滅の", "周期的な・定期的な", "壮大な・記念碑的な", "【形容詞】ごく短い間しか続かない、はかない（＝short-lived, transient）。\n例文：Cherry blossoms are admired for their delicate and ephemeral beauty.（桜の花はその繊細でつかの間の美しさゆえに愛でられている。）", ""],
+        ["vocab", "advanced", "eradicate", "根絶する・一掃する", "育成する・促進する", "放射する・輝かせる", "推測する・推定する", "【動詞】病気や悪習などを根こそぎ取り除く（＝wipe out, eliminate）。\n例文：Global vaccination campaigns helped eradicate smallpox.（世界的な予防接種運動が天然痘の根絶に貢献した。）", ""],
+        ["vocab", "advanced", "exacerbate", "悪化させる・激化させる", "緩和する・和らげる", "誇張する・大げさに言う", "免除する・解放する", "【動詞】問題や痛みをさらに悪化させる（＝aggravate, worsen）。\n例文：Cutting down trees will only exacerbate soil erosion in the area.（木を伐採すればその地域の土壌浸食をさらに悪化させるだけだ。）", ""],
+        ["vocab", "advanced", "feasible", "実行可能な・実現できる", "不可能な・非現実的な", "柔軟な・融通の利く", "壊れやすい・もろい", "【形容詞】計画や案が実行可能な、実現し得る（＝practicable, viable）。\n例文：Engineers are studying whether the solar project is economically feasible.（技術者たちはその太陽光発電計画が経済的に実現可能か調査している。）", ""],
+        ["vocab", "advanced", "gregarious", "社交的な・群れを好む", "内気な・孤独を好む", "攻撃的な・好戦的な", "貪欲な・強欲な", "【形容詞】人付き合いが好きな、社交的な（＝sociable）。\n例文：She has a warm, gregarious personality that puts everyone at ease.（彼女は誰をもくつろがせる温かく社交的な性格の持ち主だ。）", ""],
+        ["vocab", "advanced", "mitigate", "和らげる・軽減する", "悪化させる・増大させる", "移住する・移動する", "模倣する・真似る", "【動詞】被害・リスク・苦痛などを和らげる、緩和する（＝alleviate, lessen）。\n例文：Planting urban trees helps mitigate the heat island effect.（都市部に木を植えることはヒートアイランド現象を緩和するのに役立つ。）", ""],
+        ["vocab", "advanced", "ostensible", "表向きの・見せかけの", "実質的な・本質的な", "頑固な・強情な", "明白な・疑いのない", "【形容詞】表向きの、表面上の（＝apparent, outward）。副詞は ostensibly。\n例文：His ostensible reason for visiting was business, though he came to see her.（彼の訪問の表向きの理由は仕事だったが、実際は彼女に会いに来たのだ。）", ""],
+        ["vocab", "advanced", "pragmatic", "実用的な・現実主義的な", "理想主義的な・空想的な", "劇的な・目覚ましい", "独断的な・教条的な", "【形容詞】実用的な、現実主義的な、実利的な（＝practical）。\n例文：We need a pragmatic approach to solve this budget crisis.（この予算危機を解決するには現実的なアプローチが必要だ。）", ""],
+        ["vocab", "advanced", "ambivalent", "相反する感情を抱いた・迷っている", "完全に確信している", "無関心な・冷淡な", "野心的な・意欲的な", "【形容詞】愛憎など相反する感情を同時に抱いた（ambi＝両方＋valent＝価値）。\n例文：Many people feel ambivalent about the rapid rise of AI.（多くの人がAIの急速な台頭に対して複雑な感情を抱いている。）", ""],
+        ["vocab", "advanced", "augment", "増大させる・拡大する", "減少させる・削減する", "議論する・論争する", "保証する・請け負う", "【動詞】量・規模・収入などを増大させる、増強する（＝increase, expand）。\n例文：She took a part-time job to augment her income.（彼女は収入を増やすためにアルバイトをした。）", ""],
+        ["vocab", "advanced", "catalyst", "触媒・きっかけ", "障害物・足かせ", "大惨事・破局", "目録・一覧表", "【名詞】化学反応の触媒、変化を引き起こすきっかけ・促進要因。\n例文：The invention of the internet acted as a catalyst for globalization.（インターネットの発明はグローバル化のきっかけとして働いた。）", ""],
+        ["vocab", "advanced", "conducive", "〜に役立つ・つながる", "〜を妨げる・害になる", "結論的な・決定的な", "伝導性の・電気を通す", "【形容詞】良い結果につながる、役立つ（be conducive to ～）。\n例文：A quiet environment is conducive to deep concentration.（静かな環境は深い集中に役立つ。）", ""],
+        ["vocab", "advanced", "conjecture", "推測・憶測", "確実な証拠・事実", "接続詞・結合", "講義・講演", "【名詞/動詞】不十分な証拠に基づく推測、憶測（＝speculation, guess）。\n例文：The cause of the ancient civilization's collapse remains a matter of conjecture.（その古代文明崩壊の原因は依然として推測の域を出ない。）", ""],
+        ["vocab", "advanced", "dearth", "不足・欠乏", "過剰・あり余ること", "死・滅亡", "深さ・奥行き", "【名詞】供給・資源などの不足、欠乏（＝scarcity, shortage）。\n例文：There is a dearth of skilled engineers in the region.（その地域では熟練した技術者が不足している。）", ""],
+        ["vocab", "advanced", "disparity", "格差・不均衡", "平等・一致", "絶望・自暴自棄", "軽蔑・侮辱", "【名詞】所得・機会などの大きな格差、不均衡、相違（＝inequality, gap）。\n例文：Economic disparity between urban and rural areas is widening.（都市部と地方の経済格差が拡大している。）", ""],
+        ["vocab", "advanced", "dogmatic", "独断的な・教条的な", "柔軟な・寛容な", "懐疑的な・疑い深い", "劇的な・感動的な", "【形容詞】自分の信念を絶対視して押し付ける、独断的な（＝opinionated）。\n例文：A good scientist should never be overly dogmatic.（優れた科学者は決して過度に独断的であってはならない。）", ""],
+        ["vocab", "advanced", "epiphany", "突然のひらめき・直観", "長い迷い・混乱", "碑文・墓碑銘", "要約・縮図", "【名詞】物事の本質を突然悟るひらめき、直観的洞察。\n例文：While walking in the park, she had a sudden epiphany about her research.（公園を散歩しているとき、彼女は自分の研究について突然のひらめきを得た。）", ""],
+        ["vocab", "advanced", "exemplify", "例証する・典型となる", "誇張する・大げさに言う", "免除する・除外する", "簡略化する・要約する", "【動詞】具体例として示す、例証する、〜の典型である（＝illustrate）。\n例文：His career exemplifies the rewards of perseverance.（彼の経歴は忍耐が報われることを例証している。）", ""],
+        ["vocab", "advanced", "hinder", "妨げる・阻害する", "促進する・助ける", "隠す・覆い隠す", "ほのめかす・暗示する", "【動詞】進歩や行動を妨げる、遅らせる（＝hamper, impede）。名詞は hindrance。\n例文：Bad weather hindered the rescue team's efforts.（悪天候が救助隊の活動を妨げた。）", ""],
+        ["vocab", "advanced", "inadvertent", "不注意による・うっかりした", "故意の・意図的な", "避けられない・必然の", "広告の・宣伝の", "【形容詞】不注意による、意図しない（＝unintentional）。副詞は inadvertently。\n例文：The error was caused by an inadvertent omission of data.（その誤りはデータのうっかりした記入漏れによって引き起こされた。）", ""],
+        ["vocab", "advanced", "lucrative", "儲かる・利益の上がる", "赤字の・採算が合わない", "滑稽な・ばかげた", "明快な・分かりやすい", "【形容詞】多大な利益を生む、儲かる（＝profitable）。\n例文：She left teaching to pursue a lucrative career in finance.（彼女は金融業界で高収入のキャリアを追求するため教職を離れた。）", ""],
+        ["vocab", "advanced", "meticulous", "細部にまで注意深い・几帳面な", "大雑把な・不注意な", "神秘的な・謎めいた", "悪意のある・意地悪な", "【形容詞】細部にまで極めて注意深い、几帳面な（＝thorough, painstaking）。\n例文：The restoration of the painting required meticulous work.（その絵画の修復には細部にまで神経を使う作業が必要だった。）", ""],
+        ["vocab", "advanced", "resilient", "回復力のある・弾力性のある", "もろい・傷つきやすい", "頑固な・融通の利かない", "無関心な・冷淡な", "【形容詞】困難やショックから素早く立ち直る力がある、弾力性のある。\n例文：Children are often remarkably resilient in the face of change.（子供は変化に直面しても驚くほど回復力があることが多い。）", ""],
+
+        /* --- 英単語：鬼 (40問) --- */
+        ["vocab", "master", "anachronism", "時代錯誤", "無政府状態", "アナロジー・類推", "年表・年代記", "【名詞】時代遅れのもの、時代錯誤（ana＝逆＋chron＝時間）。\n例文：In the digital age, sending a fax feels like an anachronism.（デジタル時代においてファックスを送ることは時代錯誤のように感じられる。）", ""],
+        ["vocab", "master", "apocryphal", "真偽の疑わしい・典拠不明の", "黙示録的な・終末の", "熱狂的な・礼賛する", "明快な・疑いのない", "【形容詞】広く語られているが真偽が疑わしい、作り話の（＝dubious）。\n例文：Many famous quotes attributed to historical figures are actually apocryphal.（歴史上の人物のものとされる有名な名言の多くは実際には真偽が疑わしい。）", ""],
+        ["vocab", "master", "bellicose", "好戦的な・喧嘩腰の", "美しい・優雅な", "平和的な・穏健な", "滑稽な・陽気な", "【形容詞】戦争や争いを好む、好戦的な（belli＝戦争）。類義語は belligerent。\n例文：The leader's bellicose rhetoric heightened tensions between the neighboring nations.（その指導者の好戦的な言辞は隣国間の緊張を高めた。）", ""],
+        ["vocab", "master", "cacophony", "不協和音・耳障りな騒音", "美しいハーモニー", "交響曲・管弦楽曲", "無音・静寂", "【名詞】耳障りな不協和音、騒々しい音（caco＝悪い＋phony＝音）。対義語は euphony。\n例文：A cacophony of car horns echoed through the congested downtown streets.（車のクラクションの不協和音が混雑した繁華街の通りに響き渡った。）", ""],
+        ["vocab", "master", "capricious", "気まぐれな・移り気な", "広々とした・ゆとりのある", "慎重な・思慮深い", "疑い深い・懐疑的な", "【形容詞】予測できないほど気まぐれな、移り気な（＝fickle, whimsical）。\n例文：Hikers must be prepared for the capricious weather in the high mountains.（登山者は高山での気まぐれな天候に備えなければならない。）", ""],
+        ["vocab", "master", "circumlocution", "遠回しに言うこと・迂言法", "簡潔な表現・要約", "円周運動・周回", "状況証拠・情況", "【名詞】単刀直入に言わず遠回しに表現すること（circum＝周り＋locut＝話す）。\n例文：Instead of giving a straight answer, the politician resorted to circumlocution.（率直に答える代わりにその政治家は遠回しな言い回しに頼った。）", ""],
+        ["vocab", "master", "cogent", "説得力のある・納得させる", "曖昧な・根拠の薄い", "強制的な・威圧的な", "同族の・関連のある", "【形容詞】論理的で強い説得力のある（＝convincing, compelling）。\n例文：She presented a cogent case for reforming the outdated tax system.（彼女は時代遅れの税制を改革すべきだという説得力のある論拠を示した。）", ""],
+        ["vocab", "master", "commensurate", "釣り合った・比例した", "不釣り合いな・過大な", "記念の・追悼の", "同情的な・思いやりのある", "【形容詞】規模・程度・価値が釣り合った（commensurate with ～）。\n例文：Salary should be commensurate with experience and responsibility.（給与は経験と責任に見合ったものであるべきだ。）", ""],
+        ["vocab", "master", "deleterious", "極めて有害な・害毒を及ぼす", "有益な・健全な", "繊細な・壊れやすい", "愉快な・楽しい", "【形容詞】心身や社会に害を及ぼす（＝noxious, injurious）。\n例文：Pollution has a deleterious impact on marine biodiversity.（汚染は海洋の生物多様性に極めて有害な影響を及ぼす。）", ""],
+        ["vocab", "master", "demagogue", "扇動政治家・デマゴーグ", "民主主義者", "人口統計学者", "教育者・指導者", "【名詞】大衆の感情や偏見を煽って権力を握ろうとする扇動者。\n例文：History warns us against demagogues who exploit public fear for power.（歴史は権力のために大衆の恐怖を利用する扇動政治家に対して警鐘を鳴らしている。）", ""],
+        ["vocab", "master", "didactic", "教訓的な・説教くさい", "娯楽的な・気楽な", "弁証法的な", "独裁的な・専制的な", "【形容詞】道徳や知識を教えようとする、説教くさい（＝instructive, moralizing）。\n例文：Some readers found the novel overly didactic rather than entertaining.（その小説は娯楽的というより説教くさすぎると感じる読者もいた。）", ""],
+        ["vocab", "master", "disparate", "本質的に異なる・異種の", "同一の・均質な", "絶望的な・必死の", "軽蔑的な・見下した", "【形容詞】比較できないほど異質な、全く異なる（＝fundamentally different）。\n例文：The festival brings together artists from disparate cultural backgrounds.（その祭典は異なる文化的背景を持つ芸術家たちを一堂に集める。）", ""],
+        ["vocab", "master", "ebullient", "活気にあふれた・熱狂的な", "意気消沈した・暗い", "傲慢な・横柄な", "曖昧な・不明瞭な", "【形容詞】喜びやエネルギーが沸き立つような（＝exuberant, enthusiastic）。\n例文：The team was in an ebullient mood after winning the national championship.（全国大会で優勝したあと、チームは熱狂的なムードに包まれていた。）", ""],
+        ["vocab", "master", "egregious", "目に余る・とんでもない", "称賛に値する・模範的な", "社交的な・群れを好む", "優雅な・洗練された", "【形容詞】誤りや悪行が極めてひどい、目に余る（＝flagrant, outrageous）。\n例文：Leaving out the main source was an egregious error in the research paper.（主要な出典を省いたことはその研究論文における目に余る誤りだった。）", ""],
+        ["vocab", "master", "esoteric", "難解な・一部の人だけが理解できる", "大衆向けの・平易な", "異国情緒のある", "倫理的な・道徳的な", "【形容詞】専門家や限られた人だけに理解される、奥義の（＝arcane, abstruse）。\n例文：The lecture was full of esoteric terminology that confused beginners.（その講義は初心者を困惑させる難解な専門用語であふれていた。）", ""],
+        ["vocab", "master", "fastidious", "気難しい・細部にこだわりすぎる", "大雑把な・無頓着な", "迅速な・素早い", "不誠実な・気まぐれな", "【形容詞】清潔さや細部に極端にうるさい、選り好みする（＝fussy, meticulous）。\n例文：He is so fastidious about cleanliness that he dusts his desk twice a day.（彼は清潔さに非常にうるさく、1日に2回机のほこりを払う。）", ""],
+        ["vocab", "master", "iconoclast", "因習打破主義者・偶像破壊者", "伝統主義者・保守派", "崇拝者・熱狂的ファン", "聖像画家・芸術家", "【名詞】伝統的な信念や慣習を批判・打破する人。\n例文：As a true iconoclast, the director challenged every convention of cinema.（真の因習打破主義者として、その監督は映画のあらゆる慣習に挑んだ。）", ""],
+        ["vocab", "master", "ignominious", "不名誉な・屈辱的な", "栄光ある・輝かしい", "無知な・知らない", "匿名の・無名の", "【形容詞】公に恥をかくような、不名誉な（＝humiliating, disgraceful）。\n例文：The defending champions suffered an ignominious defeat in the opening round.（前回王者は1回戦で屈辱的な敗北を喫した。）", ""],
+        ["vocab", "master", "intransigent", "非妥協的な・頑固な", "妥協的な・柔軟な", "一時的な・過渡的な", "透明な・明快な", "【形容詞】自分の立場を絶対に曲げない、非妥協的な（＝uncompromising）。\n例文：Negotiations stalled because both parties remained intransigent.（双方が非妥協的な態度を崩さなかったため交渉は行き詰まった。）", ""],
+        ["vocab", "master", "magnanimous", "寛大な・度量の大きい", "狭量な・けちな", "壮大な・立派な", "満場一致の", "【形容詞】敗者や弱者に対して寛大な、気高い（magna＝大きい＋anim＝心）。\n例文：In victory, the champion was magnanimous and praised her opponent.（勝利の中でその王者は寛大であり、対戦相手を称賛した。）", ""],
+        ["vocab", "master", "obfuscate", "曖昧にする・混乱させる", "明確にする・解明する", "義務づける・強いる", "観察する・監視する", "【動詞】意図的に分かりにくくする、煙に巻く（＝obscure, confuse）。\n例文：Technical jargon is sometimes used to obfuscate the real issues.（専門用語は時に本当の問題点を曖昧にするために使われる。）", ""],
+        ["vocab", "master", "panacea", "万能薬・万病の特効薬", "毒薬・劇薬", "流行病・パンデミック", "パノラマ・全景", "【名詞】あらゆる病気や問題を解決する万能薬（pan＝すべて＋acea＝癒し）。\n例文：Technology alone is not a panacea for deep-rooted social problems.（テクノロジーだけでは根深い社会問題の万能薬にはならない。）", ""],
+        ["vocab", "master", "perfidious", "不実な・裏切りの", "忠実な・誠実な", "完璧な・完全な", "表面的な・浅はかな", "【形容詞】信頼を裏切る、不誠実な（＝treacherous, deceitful）。\n例文：The general was betrayed by his perfidious ally during the campaign.（将軍は遠征中に不実な同盟者に裏切られた。）", ""],
+        ["vocab", "master", "pernicious", "極めて有害な・致命的な", "極めて有益な・健全な", "無害な・些細な", "一時的な・表面的な", "【形容詞】じわじわと極めて有害な、致命的な（＝destructive）。\n例文：Fake news has a pernicious influence on public trust.（フェイクニュースは社会の信頼に極めて有害な影響を及ぼす。）", ""],
+        ["vocab", "master", "sycophant", "おべっか使い・追従者", "率直な批判者", "孤高の芸術家", "公平な審判", "【名詞】権力者へのおべっか使い、ごますり（＝flatterer）。\n例文：Surrounded by sycophants, the leader rarely heard the truth.（おべっか使いたちに囲まれて、その指導者は真実を聞くことがほとんどなかった。）", ""],
+        ["vocab", "master", "aberration", "逸脱・異常", "正常・標準", "廃止・撤廃", "短縮・省略", "【名詞】正常・常軌からの逸脱、一時的な異常（＝deviation, anomaly）。\n例文：The sudden snowstorm in May was a weather aberration.（5月の突然の吹雪は気象の異常現象だった。）", ""],
+        ["vocab", "master", "acrimonious", "辛辣な・トゲのある", "穏やかな・友好的な", "調和のとれた", "曖昧な・ぼんやりした", "【形容詞】言葉や議論が辛辣な、怒りに満ちた（＝bitter, caustic）。\n例文：The debate turned into an acrimonious exchange of insults.（その討論は罵り合いが飛び交う辛辣な応酬へと変わった。）", ""],
+        ["vocab", "master", "alacrity", "機敏さ・快諾", "躊躇・ぐずぐずすること", "無気力・怠惰", "残酷さ・冷酷さ", "【名詞】生き生きとした機敏さ、喜んで応じること（with alacrity）。\n例文：She accepted the invitation to speak at the conference with alacrity.（彼女は学会で講演する招待を喜んで快諾した。）", ""],
+        ["vocab", "master", "chicanery", "ごまかし・策略", "誠実さ・公正さ", "臆病・弱気", "騎士道・礼儀正しさ", "【名詞】法的・政治的なごまかし、ペテン、策略（＝deception, trickery）。\n例文：The investigation uncovered widespread financial chicanery.（その調査は広範囲にわたる金融上の不正工作を暴いた。）", ""],
+        ["vocab", "master", "conundrum", "難問・謎", "自明の理・常識", "合意・一致", "大合唱・斉唱", "【名詞】解決の難しい難問、ジレンマ、謎（＝riddle, dilemma）。\n例文：Balancing economic growth with environmental protection is a global conundrum.（経済成長と環境保護の両立は世界的な難問である。）", ""],
+        ["vocab", "master", "diatribe", "痛烈な批判・非難演説", "熱烈な賛辞・賞賛", "穏健な提案", "学術的な論文", "【名詞】個人や制度に対する痛烈で長々しい非難、攻撃演説（＝tirade）。\n例文：He launched into a furious diatribe against the new policy.（彼は新しい方針に対して激しい非難演説を始めた。）", ""],
+        ["vocab", "master", "enervate", "気力を奪う・弱らせる", "活気づける・元気づける", "神経を逆なでする", "革新する・刷新する", "【動詞】体力や気力を徐々に奪う、弱らせる（＝weaken, exhaust）。\n例文：The oppressive summer heat seemed to enervate everyone in the city.（息苦しい夏の暑さは街中の人々の気力を奪うようだった。）", ""],
+        ["vocab", "master", "equanimity", "平静・落ち着き", "動揺・パニック", "不平等・格差", "敵意・悪意", "【名詞】困難な状況でも心を乱さない平静さ、落ち着き（＝composure）。\n例文：She faced the crisis with remarkable equanimity.（彼女は驚くべき落ち着きをもってその危機に立ち向かった。）", ""],
+        ["vocab", "master", "garrulous", "おしゃべりな・冗長な", "無口な・寡黙な", "優雅な・上品な", "貪欲な・強欲な", "【形容詞】つまらないことを長々としゃべる、おしゃべりな（＝talkative）。\n例文：The garrulous taxi driver talked nonstop throughout the entire ride.（そのおしゃべりなタクシー運転手は乗車中ずっとしゃべり続けた。）", ""],
+        ["vocab", "master", "hegemony", "覇権・主導権", "服従・従属", "調和・共存", "異端・背教", "【名詞】国家や集団による覇権、圧倒的な主導権・支配力。\n例文：No single nation can maintain global hegemony forever.（どの単一国家も世界の覇権を永遠に維持することはできない。）", ""],
+        ["vocab", "master", "insidious", "ひそかに進行する・油断ならない", "明白な・公然たる", "無害な・安全な", "勤勉な・熱心な", "【形容詞】気づかれないうちにじわじわと害を及ぼす、油断ならない。\n例文：High blood pressure is often called an insidious condition because it has no early symptoms.（高血圧は初期症状がないためしばしばひそかに進行する病気と呼ばれる。）", ""],
+        ["vocab", "master", "loquacious", "多弁な・おしゃべりな", "寡黙な・口数の少ない", "論理的な・筋の通った", "贅沢な・豪華な", "【形容詞】よくしゃべる、多弁な（loqu＝話す）。対義語は taciturn / reticent。\n例文：Normally quiet, he became surprisingly loquacious after dinner.（普段は無口な彼だが、夕食後は驚くほど多弁になった。）", ""],
+        ["vocab", "master", "obsequious", "へつらう・追従的な", "傲慢な・横柄な", "反抗的な・頑固な", "曖昧な・不明瞭な", "【形容詞】目上の人に媚びへつらう、卑屈なまでに従順な（＝servile）。\n例文：The waiter's obsequious manner made the guests uncomfortable.（その給仕のへつらうような態度は客を居心地悪くさせた。）", ""],
+        ["vocab", "master", "recalcitrant", "反抗的な・手に負えない", "従順な・素直な", "計算高い・慎重な", "悔い改めた・反省した", "【形容詞】権威や規則に頑強に抵抗する、手に負えない（＝unruly, defiant）。\n例文：The principal struggled to deal with the recalcitrant students.（校長は反抗的な生徒たちへの対応に苦慮した。）", ""],
+        ["vocab", "master", "verisimilitude", "迫真性・真実らしさ", "虚偽・荒唐無稽", "多様性・変化", "類似点・共通性", "【名詞】文学や芸術作品における真実らしさ、迫真性（veri＝真実＋simil＝類似）。\n例文：The historical novel was praised for its remarkable verisimilitude.（その歴史小説は驚くべき迫真性によって高く評価された。）", ""],
+
+        /* --- 英文法：初級 (25問・全問日本語訳付き) --- */
+        ["grammar", "basic", "If it (   ) sunny tomorrow, we will have a picnic by the lake.", "is", "will be", "was", "would be", "時・条件を表す副詞節（If ～）の中では、未来のことであっても現在形（is）を用います。", "もし明日晴れたら、私たちは湖のそばでピクニックをするつもりです。"],
+        ["grammar", "basic", "She is looking forward to (   ) her grandparents during the summer holiday.", "visiting", "visit", "visited", "be visited", "look forward to ～ の to は前置詞なので、後ろには動名詞（visiting）が続きます。", "彼女は夏休みに祖父母を訪ねることを楽しみにしています。"],
+        ["grammar", "basic", "This is the town (   ) my father was born and raised.", "where", "which", "who", "what", "先行詞 the town に対して後ろが完全な文（my father was born and raised）になっているため、関係副詞 where（＝in which）を選びます。", "ここが私の父が生まれ育った町です。"],
+        ["grammar", "basic", "The soccer match was canceled (   ) the heavy rain.", "because of", "because", "although", "while", "後ろに名詞句 the heavy rain が来ているため、前置詞句 because of（〜のために）を選びます。because は接続詞なので後ろに S+V が必要です。", "そのサッカーの試合は大雨のために中止になりました。"],
+        ["grammar", "basic", "He has been studying English (   ) five years.", "for", "since", "during", "from", "five years という「期間の長さ」を表す語句の前には前置詞 for を用います（since は過去の起点）。", "彼は5年間ずっと英語を勉強し続けています。"],
+        ["grammar", "basic", "Could you tell me (   ) to get to the nearest subway station?", "how", "what", "which", "whose", "how to + 動詞の原形 で「〜の仕方・どうやって〜するか」を表す疑問詞＋to不定詞の用法です。", "最寄りの地下鉄の駅への行き方を教えていただけますか。"],
+        ["grammar", "basic", "Tokyo is one of the largest (   ) in the world.", "cities", "city", "a city", "city's", "one of the + 最上級 + 複数名詞 で「最も〜な…の1つ」を表す重要構文です。", "東京は世界で最も大きな都市の1つです。"],
+        ["grammar", "basic", "I enjoyed (   ) to classical music while reading a book last night.", "listening", "to listen", "listened", "listen", "enjoy は目的語に動名詞（-ing）のみをとり、to不定詞はとらない動詞（メガフェプス）の代表です。", "昨夜、私は本を読みながらクラシック音楽を聴くのを楽しみました。"],
+        ["grammar", "basic", "The letter (   ) in French was difficult for me to understand.", "written", "writing", "wrote", "writes", "The letter と write の間には「フランス語で書かれた手紙」という受動の関係があるため、過去分詞 written が後ろから修飾します。", "フランス語で書かれたその手紙は、私には理解するのが難しかったです。"],
+        ["grammar", "basic", "You must finish your homework before you (   ) TV.", "watch", "will watch", "watched", "watching", "時を表す接続詞 before の節内では、未来のことであっても現在形 watch を用います。", "テレビを見る前に宿題を終えなければなりません。"],
+        ["grammar", "basic", "My mother made me (   ) my room before dinner.", "clean", "to clean", "cleaning", "cleaned", "使役動詞 make + O + 原形不定詞 で「Oに（強制的に）〜させる」を表します。", "母は夕食前に私に自分の部屋を掃除させました。"],
+        ["grammar", "basic", "This smartphone is much (   ) than the one I used last year.", "lighter", "light", "lightest", "more light", "比較級 lighter を強調するために much（ずっと）を前に置きます。1音節の形容詞 light の比較級は lighter です。", "このスマートフォンは私が昨年使っていたものよりもずっと軽いです。"],
+        ["grammar", "basic", "Do you know the girl (   ) is talking with Mr. Tanaka over there?", "who", "whom", "whose", "which", "先行詞 the girl（人）が後ろの動詞 is talking の主語になっているため、主格の関係代名詞 who を選びます。", "あそこで田中先生と話している少女を知っていますか。"],
+        ["grammar", "basic", "There are (   ) students in the library today than yesterday.", "fewer", "less", "little", "few", "students は可算名詞の複数形なので、比較級には fewer を用います。less は不可算名詞に使います。", "今日は昨日よりも図書館にいる生徒の数が少ないです。"],
+        ["grammar", "basic", "She has two brothers; one is a doctor and (   ) is a teacher.", "the other", "another", "others", "other", "2つのうち「1つは one、残りのもう1つは the other」と特定されるため定冠詞 the をつけます。", "彼女には2人の兄がいて、1人は医者でもう1人は教師です。"],
+        ["grammar", "basic", "The train had already left when I (   ) at the station.", "arrived", "arrive", "had arrived", "have arrived", "「駅に着いた（過去の1点）」よりも前に「列車がすでに出発していた（大過去 had left）」という時制の対比を表すため、when節内は過去形 arrived を用います。", "私が駅に着いたとき、列車はすでに出発していました。"],
+        ["grammar", "basic", "My sister is three years younger (   ) I am.", "than", "as", "from", "to", "比較級 younger の比較対象を導く接続詞は than です。", "私の妹は私より3歳年下です。"],
+        ["grammar", "basic", "Would you mind (   ) the window a little? It is quite warm in here.", "opening", "to open", "open", "opened", "mind（〜するのを嫌がる・気にする）は目的語に動名詞（-ing）のみをとる重要な動詞です。", "窓を少し開けていただいてもよろしいですか。ここはかなり暑いので。"],
+        ["grammar", "basic", "He went to London in order (   ) classical music.", "to study", "studying", "study", "studied", "in order to + 動詞の原形 で「〜するために」という目的を表す不定詞の慣用表現です。", "彼はクラシック音楽を学ぶためにロンドンへ行きました。"],
+        ["grammar", "basic", "I lost my wallet yesterday, (   ) made me very upset.", "which", "that", "what", "who", "カンマの後ろに置く関係代名詞の非制限用法で、前の文全体（「昨日財布をなくしたこと」）を先行詞として受けられるのは which です（that は不可）。", "私は昨日財布をなくしてしまい、そのことでとても動揺しました。"],
+        ["grammar", "basic", "This novel is definitely worth (   ) at least once.", "reading", "to read", "read", "being read", "be worth doing で「〜する価値がある」を表します。受動の意味でも動名詞の能動態（reading）を使う点に注意。", "この小説は少なくとも一度は読む価値が間違いなくあります。"],
+        ["grammar", "basic", "We must take steps to prevent forest fires (   ) spreading.", "from", "of", "for", "against", "prevent O from doing で「Oが〜するのを防ぐ・妨げる」を表す基本重要構文です。", "私たちは山火事が広がるのを防ぐための措置を講じなければなりません。"],
+        ["grammar", "basic", "Neither Tom (   ) Ken was present at the meeting yesterday.", "nor", "or", "and", "but", "Neither A nor B で「AもBも〜ない」を表す相関接続詞です。", "昨日の会議にはトムもケンも出席していませんでした。"],
+        ["grammar", "basic", "The news that our team won the championship made us very (   ).", "happy", "happily", "happiness", "to happy", "make + O + C（第5文型）の補語 C には形容詞（happy）を置きます（副詞 happily は不可）。", "私たちのチームが優勝したという知らせは、私たちをとても幸せな気持ちにしました。"],
+        ["grammar", "basic", "She has lived in Kyoto (   ) she was ten years old.", "since", "for", "during", "when", "主節が現在完了形（has lived）で、後ろに「10歳だった時」という過去の起点が来ているため接続詞 since を選びます。", "彼女は10歳のときからずっと京都に住んでいます。"],
+
+        /* --- 英文法：中級 (25問・全問日本語訳付き) --- */
+        ["grammar", "standard", "If I (   ) you, I would accept that job offer immediately.", "were", "am", "have been", "will be", "現在の事実に反する仮定（もし私があなたなら）を表す仮定法過去なので、be動詞は人称に関わらず were を用います。", "もし私があなたなら、その仕事の申し出をすぐに受け入れるでしょう。"],
+        ["grammar", "standard", "The meeting had already started by the time we (   ) at the office.", "arrived", "arrive", "had arrived", "will arrive", "「到着した（過去の時点）」よりも前に「会議が始まっていた（過去完了 had started）」という関係なので、by the time節内は過去形 arrived になります。", "私たちがオフィスに到着した頃には、会議はすでに始まっていました。"],
+        ["grammar", "standard", "He avoided (   ) directly to my question during the interview.", "answering", "to answer", "answer", "answered", "avoid（避ける）は目的語に動名詞（-ing）のみをとる動詞です。", "彼は面接の間、私の質問に直接答えるのを避けました。"],
+        ["grammar", "standard", "It was not until midnight (   ) he finally returned home.", "that", "when", "which", "where", "It is not until A that B（Aになって初めてBする）の強調構文なので、接続詞 that を選びます。", "真夜中になって初めて、彼はようやく帰宅しました。"],
+        ["grammar", "standard", "The population of Tokyo is much larger than (   ) of Osaka.", "that", "those", "it", "one", "比較対象で前に出た単数名詞（The population）の繰り返しを避けるときは代名詞 that を用います（複数名詞なら those）。", "東京の人口は大阪の人口よりもはるかに多いです。"],
+        ["grammar", "standard", "She suggested that we (   ) early to avoid the morning rush hour.", "leave", "left", "leaving", "to leave", "提案を表す動詞 suggest の後ろの that節（〜すべきだと提案する）では、(should) + 動詞の原形（leave）を用います。", "彼女は朝のラッシュアワーを避けるために早く出発すべきだと提案しました。"],
+        ["grammar", "standard", "Hardly had I stepped outside (   ) it began to rain heavily.", "when", "than", "after", "since", "Hardly had S + p.p. when + 過去形 で「〜するやいなや…した（＝No sooner ... than ～）」を表す重要構文です。", "私が一歩外へ出るやいなや、激しい雨が降り始めました。"],
+        ["grammar", "standard", "With his arms (   ), he stood silently listening to the speaker.", "folded", "folding", "to fold", "fold", "付帯状況の with + O + C。腕（his arms）は「組まれる」という受動の関係なので過去分詞 folded を用います。", "腕を組んだまま、彼は黙って講演者の話に耳を傾けて立っていました。"],
+        ["grammar", "standard", "This is the very book (   ) I have been looking for all week.", "that", "which", "what", "whom", "先行詞に the very（まさにその）がついている場合、関係代名詞は原則として that を用います。", "これこそが私が今週ずっと探していたまさにその本です。"],
+        ["grammar", "standard", "No matter (   ) hard you try, you cannot please everyone.", "how", "what", "which", "who", "No matter how + 形容詞/副詞 + S + V で「どんなに〜しても（＝However hard you try）」を表す譲歩表現です。", "どんなに一生懸命努力しても、すべての人を喜ばせることはできません。"],
+        ["grammar", "standard", "I regret (   ) you that your application has not been accepted.", "to inform", "informing", "informed", "inform", "regret to do で「残念ながら〜する（これから伝える内容）」、regret doing で「〜したことを後悔する」を表します。", "残念ながらあなたの申請は受理されなかったことをお知らせいたします。"],
+        ["grammar", "standard", "Scarcely a day goes by (   ) I don't think about my high school days.", "without", "unless", "until", "except", "without ～ing で「〜せずに」。「高校時代を思い出さない日はほとんど1日も過ぎない」という意味になります。", "高校時代のことを思い出さない日はほとんど1日もありません。"],
+        ["grammar", "standard", "The bridge (   ) across the river right now will be completed next spring.", "being built", "building", "built", "to build", "「今まさに建設されている最中の橋」という進行＋受動の意味を表すため、being + 過去分詞（being built）を用います。", "今まさにその川に架けられている橋は、来年の春に完成する予定です。"],
+        ["grammar", "standard", "You should have your eyes (   ) if you cannot read the board clearly.", "examined", "examine", "examining", "to examine", "have + O + 過去分詞（have your eyes examined）で「目を検査してもらう」を表します。", "黒板がはっきり読めないのなら、目を検査してもらったほうがよいですよ。"],
+        ["grammar", "standard", "I object to (   ) like a child by my older brother.", "being treated", "treat", "be treated", "treating", "object to の to は前置詞なので後ろに動名詞が来ます。「子供扱いされること」という受動の意味なので being treated が正解。", "私は兄に子供のように扱われることに反対です。"],
+        ["grammar", "standard", "(   ) from a distance, the giant rock looks like a human face.", "Seen", "Seeing", "To see", "Having seen", "分詞構文の主語は主節の主語 the giant rock。「遠くから見られると」という受動の関係なので過去分詞 Seen を用います。", "遠くから見ると、その巨大な岩は人間の顔のように見えます。"],
+        ["grammar", "standard", "I wish I (   ) harder when I was a high school student.", "had studied", "studied", "study", "would study", "現在の願い（I wish）に対して「高校生の時に（過去）もっと勉強していればよかったのに」と過去の事実に反する願望を表すため、仮定法過去完了 had studied を用います。", "高校生のときにもっと一生懸命勉強していればよかったのにと思います。"],
+        ["grammar", "standard", "It is no use (   ) over spilt milk; let's think about what to do next.", "crying", "to cry", "cry", "cried", "It is no use doing で「〜しても無駄だ（＝There is no use doing）」を表す動名詞の慣用表現です。", "こぼれたミルクを嘆いても仕方がありません。次に何をすべきか考えましょう。"],
+        ["grammar", "standard", "The teacher advised us not (   ) late for the entrance exam.", "to be", "being", "be", "been", "advise + O + to do（Oに〜するよう助言する）の否定形は not を to不定詞の直前に置いて not to be にします。", "先生は私たちに入学試験に遅刻しないよう助言しました。"],
+        ["grammar", "standard", "Not only (   ) English, but he also speaks French and Spanish fluently.", "does he speak", "he speaks", "speaks he", "he does speak", "否定語句 Not only が文頭に出ると主節で倒置が起き、一般動詞の疑問文語順（does he speak）になります。", "彼は英語を話すだけでなく、フランス語とスペイン語も流暢に話します。"],
+        ["grammar", "standard", "I will lend you my umbrella in case it (   ) this afternoon.", "rains", "will rain", "rained", "would rain", "in case S + V（〜する場合に備えて・もし〜するといけないから）の節内では、未来のことであっても現在形 rains を用います。", "今日の午後雨が降るといけないから、私の傘を貸してあげましょう。"],
+        ["grammar", "standard", "The brick building (   ) roof is painted bright red is our city library.", "whose", "which", "that", "what", "先行詞 The brick building と後ろの名詞 roof の間に「その建物の屋根（its roof）」という所有関係があるため、所有格の関係代名詞 whose を選びます。", "屋根が真っ赤に塗られているあのレンガ造りの建物が、私たちの市立図書館です。"],
+        ["grammar", "standard", "He has twice as (   ) books in his room as I have.", "many", "much", "more", "most", "倍数表現（twice as ～ as ...）の後ろに可算名詞の複数形 books が続いているため、many を選びます。", "彼は私の持っている2倍の数の本を自分の部屋に持っています。"],
+        ["grammar", "standard", "You had better (   ) a doctor about that bad cough right away.", "see", "to see", "seeing", "saw", "had better + 動詞の原形 で「〜したほうがよい（忠告・警告）」を表します。", "そのひどい咳について、すぐに医師に診てもらったほうがよいですよ。"],
+        ["grammar", "standard", "By the time you get home tonight, I (   ) dinner for us.", "will have prepared", "prepare", "prepared", "have prepared", "By the time + 現在形（今夜あなたが帰宅する頃までには）という未来のある時点までの完了を表すため、未来完了形 will have prepared を用います。", "今夜あなたが家に着く頃には、私は私たちの夕食の準備を終えているでしょう。"],
+
+        /* --- 英文法：上級 (25問・全問日本語訳付き) --- */
+        ["grammar", "advanced", "(   ) it not been for your timely advice, I would have failed the exam.", "Had", "Were", "Should", "If", "If it had not been for ～（もし〜がなかったならば）の If が省略されて倒置が起きた仮定法過去完了の構文です。", "もしあなたのタイムリーな助言がなかったならば、私はその試験に落ちていただろう。"],
+        ["grammar", "advanced", "Never before (   ) such a breathtaking sunset over the ocean.", "have I seen", "I have seen", "I saw", "did I saw", "否定を表す副詞句 Never before が文頭に出ているため、主語と助動詞が倒置して疑問文の語順（have I seen）になります。", "海の上に広がるこれほど息をのむような夕日を、私はこれまで一度も見たことがありません。"],
+        ["grammar", "advanced", "The museum has two entrances, neither of (   ) is open on Mondays.", "which", "them", "that", "what", "2つの節をカンマだけでつなぐことはできないため、接続詞の働きを兼ねる関係代名詞 which（neither of which）を用います。", "その博物館には2つの入り口がありますが、どちらも月曜日は開いていません。"],
+        ["grammar", "advanced", "She is no less intelligent (   ) her older sister, who attends Oxford.", "than", "as", "to", "from", "no less A than B で「Bに劣らずAである（＝as A as B）」を表す比較の重要慣用表現です。", "彼女はオックスフォード大学に通う姉に劣らず知性的です。"],
+        ["grammar", "advanced", "We might as well walk to the station (   ) wait an hour for the next bus.", "as", "than", "to", "for", "might as well A as B で「BするくらいならAしたほうがましだ」を表す助動詞の重要構文です。", "次のバスを1時間待つくらいなら、駅まで歩いたほうがましだ。"],
+        ["grammar", "advanced", "He is believed (   ) a masterpiece in secret during his final years.", "to have painted", "to paint", "painting", "having painted", "「信じられている（現在）」よりも前に「描いた（過去）」という時間のズレを表すため、完了不定詞 to have + 過去分詞（to have painted）を用います。", "彼は晩年に密かに傑作を描いていたと信じられています。"],
+        ["grammar", "advanced", "Such (   ) the force of the typhoon that several roofs were blown off.", "was", "were", "is", "did", "補語 Such が文頭に出た倒置構文（Such + V + S）。主語 the force of the typhoon が単数なので過去形 was を選びます。", "台風の勢いはすさまじく、いくつかの屋根が吹き飛ばされるほどでした。"],
+        ["grammar", "advanced", "I cannot help (   ) that we are overlooking an important clue.", "feeling", "to feel", "feel", "felt", "cannot help doing で「〜せずにはいられない（＝cannot help but + 原形）」を表す動名詞の慣用表現です。", "私たちが重要な手がかりを見落としているような気がしてなりません。"],
+        ["grammar", "advanced", "He left the room without so much (   ) saying goodbye to anyone.", "as", "than", "like", "for", "without so much as doing で「〜さえしないで（＝without even doing）」を表す強調構文です。", "彼は誰にもさよならさえ言わずに部屋を出て行きました。"],
+        ["grammar", "advanced", "Whatever difficulties (   ) arise, we must stick to our original plan.", "may", "can", "must", "ought", "Whatever + S + may + 原形 で「たとえどんな〜が起ころうとも」を表す譲歩の慣用表現です。", "たとえどんな困難が生じようとも、私たちは当初の計画を貫かなければなりません。"],
+        ["grammar", "advanced", "She was on the point of (   ) the house when the phone rang.", "leaving", "leave", "to leave", "left", "be on the point of doing で「まさに〜しようとしているところだ（＝be about to do）」を表します。", "電話が鳴ったとき、彼女はまさに家を出ようとしているところでした。"],
+        ["grammar", "advanced", "It goes without (   ) that health is more valuable than wealth.", "saying", "to say", "say", "said", "It goes without saying that ～ で「〜は言うまでもない（＝Needless to say）」を表す慣用表現です。", "健康が富よりも価値があることは言うまでもありません。"],
+        ["grammar", "advanced", "Not a single word (   ) during the entire two-hour ceremony.", "did he utter", "he uttered", "uttered he", "he did utter", "否定の目的語 Not a single word が文頭に出たため倒置が起き、過去時制の疑問文語順（did he utter）になります。", "2時間の式典全体を通して、彼は一言も発しませんでした。"],
+        ["grammar", "advanced", "The new policy will affect everyone, (   ) of age or occupation.", "regardless", "irrespective", "despite", "instead", "regardless of ～ で「〜に関係なく」。後ろに of が続いている点から regardless を選びます（despite は of 不要）。", "新しい方針は、年齢や職業に関係なくすべての人に影響を与えます。"],
+        ["grammar", "advanced", "It is high time you (   ) thinking seriously about your future career.", "started", "start", "will start", "have started", "It is (high) time S + 過去形 で「もうとっくに〜してもよい頃だ」という仮定法過去の慣用表現です。", "もうとっくに将来のキャリアについて真剣に考え始めてもよい頃ですよ。"],
+        ["grammar", "advanced", "Scarcely (   ) asleep when the telephone rang loudly in the hallway.", "had I fallen", "I had fallen", "did I fall", "I fell", "準否定語 Scarcely（〜するやいなや）が文頭に出ると倒置が起き、過去完了の疑問文語順（had I fallen）になります。", "私が眠りにつくやいなや、廊下で電話が大きな音で鳴り響きました。"],
+        ["grammar", "advanced", "He speaks English as if he (   ) raised in the United States.", "had been", "was", "has been", "would be", "現在の事実（今は日本育ちなど）に対して「まるでアメリカで育てられたかのように（過去）」と主節より前の時制を仮定するため、as if + 過去完了 had been を用います。", "彼はまるでアメリカで育ったかのように英語を話します。"],
+        ["grammar", "advanced", "All things (   ), this is the most practical solution available right now.", "considered", "considering", "consider", "to consider", "All things considered で「すべての点を考慮すると（＝taking everything into account）」を表す慣用的な独立分詞構文です。", "すべての点を考慮すると、これが今利用できる最も現実的な解決策です。"],
+        ["grammar", "advanced", "She is the very scholar (   ) I wanted to meet at the international conference.", "that", "which", "what", "whose", "先行詞が the very + 人（まさにその〜）の場合、関係代名詞は原則として that を用います。", "彼女こそが、私が国際学会でぜひお会いしたいと思っていたまさにその学者です。"],
+        ["grammar", "advanced", "We cannot be (   ) careful when driving on icy mountain roads at night.", "too", "so", "very", "enough", "cannot be too + 形容詞 で「どんなに〜してもしすぎることはない（いくら注意してもしすぎることはない）」という重要構文です。", "夜間に凍結した山道を運転するときは、いくら注意してもしすぎることはありません。"],
+        ["grammar", "advanced", "Hard (   ) he tried, he could not open the heavy iron door.", "as", "although", "despite", "however", "「副詞（Hard）+ as + S + V」で「Sは一生懸命〜したけれども（譲歩）」を表す倒置構文です。", "彼は一生懸命に試みたけれども、その重い鉄の扉を開けることができませんでした。"],
+        ["grammar", "advanced", "I would just as soon stay quietly at home as (   ) to that noisy party.", "go", "going", "to go", "went", "would just as soon A as B で「BするくらいならむしろAしたい（＝would rather A than B）」。AとBには同じ文法形（原形不定詞）を並べます。", "あの騒がしいパーティーに行くくらいなら、むしろ静かに家にいたいです。"],
+        ["grammar", "advanced", "The boy (   ) I thought was completely honest turned out to be a liar.", "who", "whom", "which", "whose", "I thought が挿入された連鎖関係代名詞。後ろの動詞 was の主語になるため、目的格 whom ではなく主格の who を選びます。", "私が完全に正直だと思っていたその少年は、実は嘘つきだと判明しました。"],
+        ["grammar", "advanced", "It suddenly occurred (   ) me that I had forgotten to lock the front door.", "to", "on", "in", "at", "It occurs to 人 that ～ で「（考えが）人にふと浮かぶ、〜ということに気づく」を表す重要表現です。", "玄関の鍵をかけ忘れたことに、私はふと気づきました。"],
+        ["grammar", "advanced", "He insisted that the emergency meeting (   ) postponed until the following week.", "be", "is", "was", "will be", "要求・主張を表す動詞 insist の後ろの that節（〜すべきだと主張する）では、仮定法現在により動詞の原形 be を用います。", "彼は緊急会議を翌週まで延期すべきだと強く主張しました。"],
+
+        /* --- 英文法：鬼 (25問・全問日本語訳付き) --- */
+        ["grammar", "master", "A whale is no more a fish (   ) a horse is.", "than", "as", "like", "that", "no more A than B で「Bが〜でないのと同様にAは〜ではない（クジラ構文）」を表す難関大頻出構文です。", "馬が魚でないのと同様に、クジラも魚ではありません。"],
+        ["grammar", "master", "Try (   ) he might, he could not solve the complex mathematical puzzle.", "as", "though", "however", "despite", "「動詞の原形 + as + S + might」で「Sがどれほど〜しようとしても」を表す倒置の譲歩構文です。", "どれほど一生懸命やってみても、彼はその複雑な数学パズルを解くことができませんでした。"],
+        ["grammar", "master", "Far (   ) complaining, she actually thanked us for the constructive criticism.", "from", "of", "beyond", "out", "Far from doing で「〜するどころか（むしろ逆に）」を表す重要慣用表現です。", "不平を言うどころか、彼女は建設的な批評に対してむしろ私たちに感謝しました。"],
+        ["grammar", "master", "He is, as it (   ), a walking dictionary when it comes to world history.", "were", "was", "is", "be", "as it were で「いわば、まるで〜のように」を表す仮定法過去由来の挿入句です。", "世界史のこととなると、彼はいわば生き字引のような存在です。"],
+        ["grammar", "master", "Lest he (   ) miss the first train, he set three alarms for 4:30 a.m.", "should", "would", "could", "might", "lest S (should) + 動詞の原形 で「〜しないように（＝for fear that S should）」を表す文語表現です。", "始発電車に乗り遅れないように、彼は午前4時半に目覚まし時計を3つセットしました。"],
+        ["grammar", "master", "The ancient manuscript is all the more valuable (   ) it is incomplete.", "because", "though", "unless", "until", "all the more + 比較級 + because ～ で「〜だからこそいっそう…だ」を表す強調構文です。", "その古代の写本は不完全であるからこそ、いっそう価値が高いのです。"],
+        ["grammar", "master", "Come (   ) may, we are determined to stand by our principles.", "what", "which", "that", "how", "Come what may で「たとえ何が起ころうとも（＝Whatever may come）」を表す仮定法現在の定型句です。", "たとえ何が起ころうとも、私たちは自分たちの信念を貫く決意です。"],
+        ["grammar", "master", "Only when you lose your health (   ) realize its true value.", "do you", "you do", "you", "have you", "Only + 副詞節が文頭に出ると主節で倒置が起き、現在時制の疑問文語順（do you realize）になります。", "健康を失って初めて、人はその本当の価値に気づくものです。"],
+        ["grammar", "master", "I would rather you (   ) mention this confidential matter to anyone else.", "didn't", "don't", "won't", "haven't", "would rather + S + 過去形 で「（今・これから）Sに〜してもらいたい」を表す仮定法過去の重要語法です。", "この極秘事項については他の誰にも話さないでいただきたいのですが。"],
+        ["grammar", "master", "Much (   ) I admire his artistic talent, I cannot approve of his arrogance.", "as", "so", "very", "too", "Much as S + V で「Sは大変〜だけれども（＝Although S + V much）」を表す譲歩表現です。", "彼の芸術的才能には大いに敬服するものの、彼の傲慢さには賛成できません。"],
+        ["grammar", "master", "She is anything (   ) an amateur; she has performed on international stages.", "but", "like", "for", "than", "anything but ～ で「決して〜ではない（＝not at all）」。nothing but（〜にすぎない）と対比して覚えます。", "彼女は決して素人などではありません。国際的な舞台で演奏してきた経験があるのです。"],
+        ["grammar", "master", "To such an extent (   ) the city grow that the old map became useless.", "did", "was", "had", "has", "To such an extent（それほどまでに）が文頭に出たため倒置が起き、過去時制の疑問文語順（did the city grow）になります。", "その都市はあまりにも大きく発展したため、古い地図は使い物にならなくなりました。"],
+        ["grammar", "master", "It is not so much a novel (   ) a collection of philosophical essays.", "as", "than", "that", "like", "not so much A as B で「AというよりもむしろB」を表す比較の超重要構文です。", "それは小説というよりもむしろ哲学的なエッセイ集です。"],
+        ["grammar", "master", "Suffice (   ) to say that the experiment ended in complete success.", "it", "this", "that", "there", "Suffice it to say that ～ で「〜と言えば十分だろう」という仮定法現在の慣用構文です。", "その実験は完全な成功に終わったとだけ言えば十分でしょう。"],
+        ["grammar", "master", "We had no choice (   ) to accept the terms offered by the committee.", "but", "than", "except", "only", "have no choice but to do で「〜する以外に選択肢がない（〜せざるを得ない）」という重要構文です。", "私たちは委員会から提示された条件を受け入れざるを得ませんでした。"],
+        ["grammar", "master", "Strange (   ) it may seem, nobody noticed the obvious error for ten years.", "as", "although", "even", "while", "「形容詞（Strange）+ as + S + may + 原形」で「奇妙に思えるかもしれないが」という譲歩の倒置構文です。", "奇妙に思えるかもしれませんが、10年間誰もその明らかな誤りに気づきませんでした。"],
+        ["grammar", "master", "He is a man of integrity who is above (   ) a lie even to protect himself.", "telling", "to tell", "tell", "told", "be above doing で「〜するような卑劣なことは決してしない（〜するのを潔しとしない）」を表す難関大頻出イディオムです。", "彼は高潔な人物であり、たとえ自分を守るためであっても嘘をつくようなことは決してしません。"],
+        ["grammar", "master", "What with the oppressive heat and (   ) with the traffic noise, I could hardly sleep.", "what", "which", "that", "all", "What with A and (what) with B で「AやらBやらで（いろいろな理由で）」を表す慣用表現です。", "息苦しい暑さやら交通の騒音やらで、私はほとんど眠れませんでした。"],
+        ["grammar", "master", "The project failed, not (   ) he lacked ability, but because he lacked perseverance.", "that", "which", "what", "as", "not that A but because B で「Aだからではなく、Bだからだ（＝not because A but because B）」を表す重要構文です。", "その計画が失敗したのは、彼に能力が欠けていたからではなく、忍耐力が欠けていたからです。"],
+        ["grammar", "master", "Be that as it (   ), we still have to move forward with our original plan.", "may", "will", "can", "should", "Be that as it may で「それはそうとして、いずれにせよ（＝However that may be）」を表す仮定法現在の定型表現です。", "それはそうとして、私たちはやはり当初の計画を前に進めなければなりません。"],
+        ["grammar", "master", "He is no (   ) of a professional musician than I am.", "more", "less", "better", "worse", "no more of a A than B で「Bでないのと同様にAではない（クジラ構文の名詞修飾形）」を表します。", "私がプロの音楽家でないのと同様に、彼もプロの音楽家などではありません。"],
+        ["grammar", "master", "She had no sooner arrived at the office (   ) she was called into an urgent meeting.", "than", "when", "before", "that", "no sooner ... than ～ で「〜するやいなや…する（＝hardly / scarcely ... when ～）」の相関接続詞です。", "彼女はオフィスに到着するやいなや、緊急会議に呼び出されました。"],
+        ["grammar", "master", "So far as I am (   ), you are free to use my reference books anytime.", "concerned", "concerning", "concern", "concerns", "so far as I am concerned で「私に関する限り（私の意見では）」を表す分詞由来の慣用句です。", "私に関する限り、いつでも自由に私の参考書を使って構いませんよ。"],
+        ["grammar", "master", "The truth is (   ) from simple when it comes to complex human emotions.", "far", "away", "off", "out", "far from + 形容詞 で「決して〜ではない（〜どころではない）」を表す強調否定表現です。", "複雑な人間の感情のこととなると、真実は決して単純なものではありません。"],
+        ["grammar", "master", "Little (   ) they know what awaited them beyond the snowy mountain pass.", "did", "had", "were", "have", "準否定語 Little が文頭に出たため倒置が起き、過去時制 awaited に合わせて did を補います（Little did they know...）。", "雪の峠の向こうに何が待ち受けているのか、彼らは知る由もありませんでした。"],
+
+        /* --- 英熟語：初級 (40問) --- */
+        ["idiom", "basic", "look forward to", "〜を楽しみに待つ", "〜を見下す", "〜を調査する", "〜を世話する", "【意味】〜を楽しみに待つ（＝eagerly await）\nコアイメージ：未来の方向（forward）へ視線を向ける（look）。to は前置詞なので後ろは名詞・動名詞。\n例文：I look forward to seeing you again next month.（来月またお会いできるのを楽しみにしています。）", ""],
+        ["idiom", "basic", "take care of", "〜の世話をする・対処する", "〜に注意する", "〜を誇りに思う", "〜を利用する", "【意味】〜の世話をする、面倒を見る、〜に対処する（＝look after）\nコアイメージ：気配り（care）を引き受ける（take）。\n例文：She stayed home to take care of her sick younger brother.（彼女は病気の弟の世話をするために家にいた。）", ""],
+        ["idiom", "basic", "give up", "〜を諦める・やめる", "〜を提出する", "〜を配る", "〜を延期する", "【意味】〜を諦める、断念する、習慣をやめる（＝abandon, quit）\nコアイメージ：手放して上（up＝完了・手放し）へ渡す。\n例文：Never give up on your dreams even when things get tough.（つらい時でも決して自分の夢を諦めてはいけない。）", ""],
+        ["idiom", "basic", "find out", "〜を見つけ出す・解明する", "〜を設立する", "〜を追い出す", "〜を書き留める", "【意味】（事実・情報などを）見つけ出す、突き止める、知る（＝discover）\nコアイメージ：隠れていたものを探して外（out）へ引き出す。\n例文：Please find out what time the next train leaves.（次の電車が何時に出発するか調べてください。）", ""],
+        ["idiom", "basic", "run out of", "〜を使い果たす・切らす", "〜から逃げ出す", "〜に偶然出会う", "〜をひく（車で）", "【意味】〜を使い果たす、切らす（＝exhaust the supply of）\nコアイメージ：貯蔵庫（of ～）の中から外（out）へ流れ出て空になる。\n例文：We ran out of milk this morning, so I need to buy some.（今朝牛乳を切らしてしまったので、買いに行く必要がある。）", ""],
+        ["idiom", "basic", "depend on", "〜に頼る・〜次第である", "〜に反対する", "〜に集中する", "〜を自慢する", "【意味】①〜に頼る、依存する（＝rely on）　②〜次第である\nコアイメージ：土台の上（on）にぶら下がって（depend）支えてもらう。\n例文：Whether we go hiking depends on the weather tomorrow.（ハイキングに行くかどうかは明日の天気次第だ。）", ""],
+        ["idiom", "basic", "belong to", "〜に属している・〜の所有物である", "〜に賛成する", "〜に慣れている", "〜を切望する", "【意味】〜に所属している、〜のものである\nコアイメージ：ある集団や所有者（to ～）のところに結びついている（belong）。進行形にしない状態動詞です。\n例文：This leather bag belongs to my older sister.（この革のバッグは私の姉のものです。）", ""],
+        ["idiom", "basic", "consist of", "〜から成り立つ・構成される", "〜にある・存在する", "〜に一致する", "〜を主張する", "【意味】〜から成り立つ、〜で構成される（＝be composed of）\nコアイメージ：構成要素（of ～）が一緒に立ち上がって（consist）全体を作る。受動態にしません。\n例文：Water consists of hydrogen and oxygen.（水は水素と酸素から成り立っている。）", ""],
+        ["idiom", "basic", "deal with", "〜を扱う・対処する", "〜と取引する（人）", "〜を諦める", "〜を延期する", "【意味】（問題・仕事・テーマなどを）扱う、処理する、対処する（＝handle）\nコアイメージ：対象と向き合って（with）やり取り（deal）する。\n例文：This book deals with the history of modern science.（この本は近代科学の歴史を扱っている。）", ""],
+        ["idiom", "basic", "figure out", "〜を理解する・解決する・計算する", "〜を除外する", "〜を飾り立てる", "〜を見捨てる", "【意味】〜を理解する、解明する、解決策を見つけ出す（＝understand, solve）\nコアイメージ：頭の中で形（figure）をはっきり外（out）へ描き出す。\n例文：I couldn't figure out how to solve the last math problem.（最後の数学の問題をどう解けばよいのか分からなかった。）", ""],
+        ["idiom", "basic", "get along with", "〜と仲良くやっていく", "〜に追いつく", "〜を乗り越える", "〜から降りる", "【意味】〜と仲良くやっていく、うまく付き合う（＝be on good terms with）\nコアイメージ：相手と一緒に（with）同じ方向へ並んで（along）進んでいく（get）。\n例文：She gets along well with all of her classmates.（彼女はクラスメイト全員とうまくやっている。）", ""],
+        ["idiom", "basic", "get over", "（病気・ショック・困難を）乗り越える", "〜を終える", "〜に伝わる", "〜を取り戻す", "【意味】（病気・悲しみ・困難などを）乗り越える、回復する（＝overcome, recover from）\nコアイメージ：目の前の高い壁の上（over）を乗り越えて向こう側へ行く（get）。\n例文：It took him several weeks to get over the bad flu.（ひどいインフルエンザから回復するのに彼は何週間もかかった。）", ""],
+        ["idiom", "basic", "give in", "屈服する・降参する・提出する", "配る・配布する", "発する・放つ", "諦める・やめる", "【意味】屈服する、折れる、降参する（＝surrender, yield）\nコアイメージ：相手の圧力に押されて内（in）へ引っ込む。\n例文：After hours of debate, the committee finally gave in to the students' demands.（何時間もの議論の末、委員会はついに生徒たちの要求に折れた。）", ""],
+        ["idiom", "basic", "hand in", "〜を提出する", "〜を配布する", "〜を手渡す", "〜を引き継ぐ", "【意味】（宿題・書類などを）提出する（＝submit, turn in）\nコアイメージ：先生や窓口の中（in）へ手（hand）で差し出す。配布するは hand out。\n例文：Please hand in your essays by Friday afternoon.（金曜日の午後までにエッセイを提出してください。）", ""],
+        ["idiom", "basic", "keep in touch with", "〜と連絡を取り合う", "〜と連絡が途絶える", "〜に追いつく", "〜を監視する", "【意味】〜と連絡を取り合う（＝stay in contact with）\nコアイメージ：相手と触れ合う状態（in touch）をずっと保ち続ける（keep）。\n例文：Even after graduation, we promised to keep in touch with each other.（卒業後も互いに連絡を取り合おうと約束した。）", ""],
+        ["idiom", "basic", "look after", "〜の世話をする・面倒を見る", "〜を探す", "〜を調べる", "〜を見物する", "【意味】〜の世話をする、面倒を見る（＝take care of）\nコアイメージ：後ろ（after）から目を離さずに見守る（look）。\n例文：Could you look after my dog while I am away on business?（出張で留守の間、私の犬の世話をしていただけませんか。）", ""],
+        ["idiom", "basic", "look into", "〜を調査する・調べる", "〜を覗き込む", "〜を見下す", "〜を尊敬する", "【意味】（問題・事件・原因などを）調査する、調べる（＝investigate）\nコアイメージ：物事の奥深くの中（into）まで目を向ける（look）。\n例文：The police are looking into the cause of the traffic accident.（警察はその交通事故の原因を調査している。）", ""],
+        ["idiom", "basic", "look up to", "〜を尊敬する", "〜を軽蔑する", "〜を調べる", "〜を見上げる", "【意味】〜を尊敬する（＝respect）。対義語は look down on（軽蔑する）。\nコアイメージ：自分より高いところにいる人を見上げる（look up to）。\n例文：Many young players look up to him as a role model.（多くの若い選手が彼を手本として尊敬している。）", ""],
+        ["idiom", "basic", "make up", "〜を構成する・仲直りする・作り上げる", "〜を諦める", "〜を延期する", "〜を理解する", "【意味】①〜を構成する　②仲直りする（make up with）　③話を作り上げる・化粧する\nコアイメージ：バラバラの部品を積み上げて（up）一つの形を作る（make）。\n例文：Women make up more than half of the university's student body.（女性がその大学の学生全体の半数以上を占めている。）", ""],
+        ["idiom", "basic", "make up one's mind", "決心する", "心変わりする", "気絶する", "納得させる", "【意味】決心する（＝decide）\nコアイメージ：揺れていた心（mind）を一つに作り固める（make up）。\n例文：She has made up her mind to study abroad next year.（彼女は来年留学することを決心した。）", ""],
+        ["idiom", "basic", "put on", "〜を身につける・上演する", "〜を脱ぐ・離陸する", "〜を延期する", "〜を消す", "【意味】①（服・靴などを）身につける　②（体重が）増える　③上演する\nコアイメージ：体や舞台の上（on）に載せる（put）。対義語は take off（脱ぐ）。\n例文：Put on your warm coat; it is freezing outside today.（暖かいコートを着なさい。今日は外が凍えるほど寒いよ。）", ""],
+        ["idiom", "basic", "put out", "（火・明かりを）消す・出版する", "〜を延期する", "〜を我慢する", "〜を片付ける", "【意味】（火・タバコ・明かりなどを）消す（＝extinguish）\nコアイメージ：燃えている火を外（out）へ追い出して消す（put）。\n例文：Firefighters arrived quickly and put out the fire within twenty minutes.（消防士たちがすぐに到着し、20分以内に火を消し止めた。）", ""],
+        ["idiom", "basic", "turn down", "（申し出・音量を）断る・下げる", "（音量を）上げる・現れる", "〜を提出する", "〜に変わる", "【意味】①（申し出・招待などを）断る（＝refuse, reject）　②（音量・火力を）下げる\nコアイメージ：つまみや親指を下（down）へ回す（turn）。\n例文：He turned down the job offer because he wanted to stay in Japan.（彼は日本に残りたかったのでその仕事の申し出を断った。）", ""],
+        ["idiom", "basic", "in charge of", "〜を担当して・責任者で", "〜を免除されて", "〜に反対して", "〜に感謝して", "【意味】〜を担当して、〜の責任者で\nコアイメージ：荷物や任務（charge）を背負っている状態の中に（in）ある。\n例文：Who is in charge of organizing the school sports festival?（誰が学校の体育祭の運営を担当しているのですか。）", ""],
+        ["idiom", "basic", "make sense", "意味をなす・理にかなう", "全く理解できない", "大失敗する", "騒ぎを起こす", "【意味】意味をなす、筋が通る、理にかなう\nコアイメージ：言葉や行動がちゃんとした意味（sense）を生み出す（make）。\n例文：What he said didn't make any sense to me.（彼の言ったことは私には全く意味が分からなかった。）", ""],
+        ["idiom", "basic", "break down", "故障する・崩壊する", "突破する・成功する", "侵入する・割り込む", "解散する・別れる", "【意味】（機械・車が）故障する、（交渉・健康などが）崩壊する\nコアイメージ：機能がバラバラに壊れて下（down）へ崩れ落ちる。\n例文：Our car broke down on the highway on the way to the beach.（海へ行く途中の高速道路で私たちの車が故障した。）", ""],
+        ["idiom", "basic", "pick up", "〜を拾う・車で迎えに行く・習得する", "〜を降ろす・見捨てる", "〜を延期する", "〜を断る", "【意味】〜を拾い上げる、車で迎えに行く、自然と習得する\nコアイメージ：下にあるものをつまんで上（up）へ持ち上げる。\n例文：My father came to pick me up at the station in the rain.（雨の中、父が駅まで車で迎えに来てくれた。）", ""],
+        ["idiom", "basic", "put off", "〜を延期する", "〜を中止する", "〜を身につける", "〜を我慢する", "【意味】〜を延期する、先延ばしにする（＝postpone）\nコアイメージ：予定を今の時点から離して（off）先へ置く（put）。後ろは動名詞（-ing）。\n例文：Never put off till tomorrow what you can do today.（今日できることを決して明日に延ばすな。）", ""],
+        ["idiom", "basic", "set up", "〜を設立する・設置する", "〜を解体する", "〜を延期する", "〜を見送る", "【意味】（会社・組織を）設立する、（機器を）設置する、準備する\nコアイメージ：土台の上にしっかりと立ち上げる（set up）。\n例文：She set up her own design company at the age of twenty-five.（彼女は25歳で自分のデザイン会社を設立した。）", ""],
+        ["idiom", "basic", "show up", "現れる・姿を見せる", "隠れる・姿を消す", "自慢する・見せびらかす", "見送る・別れを告げる", "【意味】（約束の場所などに）現れる、姿を見せる（＝appear, turn up）\nコアイメージ：人目のつく舞台の上（up）に姿を見せる（show）。\n例文：We waited for an hour, but he never showed up.（1時間待ったが、彼はついに姿を見せなかった。）", ""],
+        ["idiom", "basic", "stand for", "〜を表す・象徴する", "〜に反対する", "〜を我慢する", "〜を設立する", "【意味】（略語・記号などが）〜を表す、象徴する（＝represent）\nコアイメージ：その対象（for ～）の代理として立っている（stand）。\n例文：What do the letters UN stand for?（UNという文字は何を表していますか。）", ""],
+        ["idiom", "basic", "take place", "行われる・開催される", "場所を取る・邪魔になる", "〜に取って代わる", "中止になる", "【意味】（行事・会議・出来事などが）行われる、開催される（＝happen, be held）\nコアイメージ：予定された場所（place）を占める（take）。受動態にしない表現です。\n例文：The next Olympic Games will take place in four years.（次のオリンピックは4年後に開催される。）", ""],
+        ["idiom", "basic", "take part in", "〜に参加する", "〜を主催する", "〜から脱退する", "〜を欠席する", "【意味】〜に参加する（＝participate in, join）\nコアイメージ：全体の中の一つの役割（part）を受け持つ（take）。\n例文：Over two hundred students took part in the charity marathon.（200人以上の生徒がチャリティーマラソンに参加した。）", ""],
+        ["idiom", "basic", "used to", "以前はよく〜したものだ", "〜することに慣れている", "〜するために使われる", "〜するのを嫌がる", "【意味】used to + 動詞の原形（以前はよく〜したものだ／以前は〜だった）\nコアイメージ：過去の習慣や状態を表し、「今はもうそうではない」という対比を含みます。\n例文：There used to be a large bookstore in front of the station.（以前は駅前に大きな本屋があったものだ。）", ""],
+        ["idiom", "basic", "be fond of", "〜が好きである", "〜が苦手である", "〜を恐れている", "〜に飽きている", "【意味】〜が好きである（＝like）\nコアイメージ：対象（of ～）に対して温かい愛着（fond）を抱いている。\n例文：My grandmother is very fond of gardening and growing roses.（祖母はガーデニングとバラを育てることが大好きだ。）", ""],
+        ["idiom", "basic", "be tired of", "〜にうんざりしている", "〜で疲れている", "〜を誇りに思っている", "〜に満足している", "【意味】〜にうんざりしている、飽き飽きしている（＝be sick of）\nコアイメージ：精神的に飽きて嫌気がさしている状態。肉体的な疲労は be tired from ～。\n例文：I am tired of eating the same lunch every single day.（毎日同じ昼食を食べるのにはうんざりしている。）", ""],
+        ["idiom", "basic", "at first", "最初は・初めは", "ついに・最後に", "突然に・急に", "少なくとも", "【意味】最初は、初めは（＝initially）\nコアイメージ：時間軸の最初の地点（at first）では。後に状況が変わる文脈でよく使われます。\n例文：At first, English grammar seemed difficult, but now I enjoy it.（最初は英文法が難しく思えたが、今では楽しんでいる。）", ""],
+        ["idiom", "basic", "by accident", "偶然に・うっかり", "故意に・わざと", "計画通りに", "幸いにも", "【意味】偶然に、思いがけず（＝by chance, accidentally）\nコアイメージ：偶然の出来事（accident）によって。対義語は on purpose（わざと）。\n例文：I deleted the important file on my computer by accident.（うっかりパソコンの大切なファイルを消去してしまった。）", ""],
+        ["idiom", "basic", "for free", "無料で・タダで", "有料で・高値で", "自由に・気ままに", "永久に・ずっと", "【意味】無料で、タダで（＝free of charge）\nコアイメージ：代金ゼロの交換条件（for free）で。\n例文：Children under six years old can enter the museum for free.（6歳未満の子供は無料でその博物館に入館できる。）", ""],
+        ["idiom", "basic", "in common", "共通して", "別々に・独自に", "秘密裏に", "公然と", "【意味】have ～ in common（〜を共通して持っている）\nコアイメージ：共通の領域（common）の中に共有している状態。\n例文：Although they are twins, they have very little in common.（双子ではあるが、二人には共通点がほとんどない。）", ""],
+
+        /* --- 英熟語：中級 (40問) --- */
+        ["idiom", "standard", "put up with", "〜を我慢する・耐える", "〜を思いつく", "〜に追いつく", "〜を中止する", "【意味】〜を我慢する、耐え忍ぶ（＝tolerate, endure）\nコアイメージ：嫌なものを目の前に掲げられた（put up）まま一緒に（with）過ごす。\n例文：I cannot put up with this loud construction noise any longer.（このうるさい工事の騒音にはこれ以上我慢できない。）", ""],
+        ["idiom", "standard", "come up with", "（アイデア・計画を）思いつく", "〜を我慢する", "〜に追いつく", "〜を諦める", "【意味】（名案・解決策・資金などを）思いつく、考え出す\nコアイメージ：アイデアが頭の中に浮かび上がって（come up）手元に携える（with）。\n例文：She came up with a brilliant idea to reduce plastic waste.（彼女はプラスチックごみを減らす素晴らしいアイデアを思いついた。）", ""],
+        ["idiom", "standard", "account for", "〜を説明する・（割合を）占める", "〜を頼りにする", "〜を無視する", "〜に反対する", "【意味】①〜の原因を説明する　②（全体の〜％）を占める\nコアイメージ：理由や内訳（for ～）をきちんと数え上げて報告する（account）。\n例文：Renewable energy now accounts for thirty percent of the country's electricity.（再生可能エネルギーは現在その国の電力の30％を占めている。）", ""],
+        ["idiom", "standard", "bring about", "〜を引き起こす・もたらす", "〜を育てる", "〜を中止する", "〜を思い出す", "【意味】（変化・結果・改革などを）引き起こす、もたらす（＝cause）\nコアイメージ：周囲（about）へ新しい状況を運んでくる（bring）。\n例文：The invention of the printing press brought about huge social changes.（印刷機の発明は巨大な社会変化をもたらした。）", ""],
+        ["idiom", "standard", "call off", "〜を中止する・取り消す", "〜を延期する", "〜を呼び出す", "〜を要求する", "【意味】〜を中止する、取り消す（＝cancel）。延期する（put off）と区別。\nコアイメージ：予定から切り離す（off）と宣言する（call）。\n例文：The outdoor festival was called off due to the approaching typhoon.（接近中の台風のため野外フェスティバルは中止された。）", ""],
+        ["idiom", "standard", "carry out", "〜を実行する・遂行する", "〜を運び出す", "〜を延期する", "〜を断念する", "【意味】（計画・実験・調査・任務などを）実行する、遂行する（＝conduct, execute）\nコアイメージ：計画を最後まで外（out＝完了）へ運びきる（carry）。\n例文：Scientists carried out a series of experiments to test the hypothesis.（科学者たちはその仮説を検証するため一連の実験を行った。）", ""],
+        ["idiom", "standard", "catch up with", "〜に追いつく", "〜に遅れをとる", "〜を思いつく", "〜と仲直りする", "【意味】（先行する人・レベル・遅れた仕事に）追いつく\nコアイメージ：相手と同じ高さ（up）まで捕まえて（catch）並ぶ（with）。\n例文：I studied extra hard to catch up with the rest of the class.（クラスの他の生徒たちに追いつくために特別一生懸命勉強した。）", ""],
+        ["idiom", "standard", "cut down on", "〜を減らす・削減する", "〜を切り倒す", "〜を遮断する", "〜を増加させる", "【意味】（消費量・支出・摂取量などを）減らす、切り詰める（＝reduce）\nコアイメージ：積み上がった量を切り落として下（down）へ減らす。\n例文：The doctor advised him to cut down on sugar and processed foods.（医師は彼に砂糖と加工食品の摂取を減らすよう助言した。）", ""],
+        ["idiom", "standard", "do without", "〜なしで済ます", "〜をやり直す", "〜を廃止する", "〜と関係がある", "【意味】〜なしで済ます、〜がなくてもやっていく（＝manage without）\nコアイメージ：その対象を持たない状態（without）で行動する（do）。\n例文：We cannot do without clean water and fresh air.（私たちはきれいな水と新鮮な空気なしでは生きていけない。）", ""],
+        ["idiom", "standard", "drop by", "ちょっと立ち寄る", "脱落する・中退する", "急落する・減少する", "眠り込む", "【意味】（人の家や店に）ふらっと立ち寄る（＝stop by, drop in）\nコアイメージ：通りがかりにそば（by）へひょいと降りる（drop）。\n例文：Feel free to drop by my office anytime if you have questions.（質問があればいつでも気軽に私のオフィスに立ち寄ってください。）", ""],
+        ["idiom", "standard", "end up", "結局〜することになる", "〜を終える", "〜を設立する", "〜を使い果たす", "【意味】結局〜することになる、〜という結末になる（end up doing / with ～）\nコアイメージ：曲がりくねった道の行き着く先（end up）にたどり着く。\n例文：We got lost in the city and ended up walking for two hours.（街で道に迷い、結局2時間も歩くことになった。）", ""],
+        ["idiom", "standard", "give off", "（光・熱・においを）発する・放つ", "〜を配布する", "屈服する・降参する", "〜を諦める", "【意味】（煙・におい・熱・光などを）発する、放つ（＝emit）\nコアイメージ：本体から外へ離れて（off）放出する（give）。\n例文：These white flowers give off a sweet fragrance at night.（これらの白い花は夜になると甘い香りを放つ。）", ""],
+        ["idiom", "standard", "go through", "（困難・経験・手続きを）経験する・通り抜ける", "〜を調べる・精査する", "（食料などを）使い果たす", "〜に賛成する", "【意味】（つらい体験・試験・変化などを）経験する、通り抜ける（＝undergo, experience）\nコアイメージ：トンネルの最初から最後まで突き抜ける（through）。\n例文：The country went through a period of rapid economic reform.（その国は急速な経済改革の時期を経験した。）", ""],
+        ["idiom", "standard", "hold on", "待つ・つかまる・持ちこたえる", "〜を延期する", "〜を抑える・隠す", "〜を強盗する", "【意味】①（電話を切らずに）待つ　②しっかりつかまる　③持ちこたえる\nコアイメージ：離さずに上に（on）しっかり握り続ける（hold）。\n例文：Please hold on a moment while I transfer your call.（お電話をおつなぎしますので少々お待ちください。）", ""],
+        ["idiom", "standard", "in terms of", "〜の観点から・〜に関して", "〜の代わりに", "〜にもかかわらず", "〜の結果として", "【意味】〜の観点から、〜の面で、〜に換算すると（＝regarding）\nコアイメージ：言葉や基準（terms）の枠組みの中（in）で測る。\n例文：In terms of cost and convenience, taking the train is the best option.（費用と利便性の観点からは、電車を利用するのが最良の選択肢だ。）", ""],
+        ["idiom", "standard", "let down", "〜をがっかりさせる", "〜を中に入れる", "〜を解放する", "〜を落ち着かせる", "【意味】〜を失望させる、期待を裏切る（＝disappoint）\nコアイメージ：期待して持ち上げていた気持ちをガクッと下（down）へ落とす（let）。\n例文：I promise I won't let you down; I will do my absolute best.（絶対に君をがっかりさせないと約束するよ。全力を尽くすから。）", ""],
+        ["idiom", "standard", "live on", "〜を主食とする・〜で生計を立てる", "〜の期待に応える", "〜を生き延びる", "〜に頼り切る", "【意味】①〜を主食とする　②（収入・年金などで）生活する\nコアイメージ：その食べ物や収入の上（on）に生活が成り立っている（live）。\n例文：Giant pandas live almost entirely on bamboo.（ジャイアントパンダはほぼ完全に竹を主食として生きている。）", ""],
+        ["idiom", "standard", "make do with", "〜で間に合わせる", "〜をなし済ます", "〜を補う", "〜を作り直す", "【意味】（十分ではないもので）間に合わせる、やりくりする\nコアイメージ：手元にあるもの（with ～）を使ってなんとかする（make do）。\n例文：There were no chairs left, so we had to make do with sitting on boxes.（椅子が残っていなかったので、箱に座って間に合わせるしかなかった。）", ""],
+        ["idiom", "standard", "make up for", "〜を埋め合わせる・補う", "〜を構成する", "〜を決心する", "〜に向かい合う", "【意味】（損失・遅れ・欠点などを）埋め合わせる、取り戻す（＝compensate for）\nコアイメージ：足りない部分（for ～）を補うために積み上げる（make up）。\n例文：He worked overtime all week to make up for the time he lost.（彼は失った時間を取り戻すために1週間ずっと残業した。）", ""],
+        ["idiom", "standard", "on the whole", "概して・全体として見れば", "細部にわたって", "意図的に・わざと", "偶然に・たまたま", "【意味】概して、全体として見れば（＝generally speaking, in general）\nコアイメージ：全体（the whole）の上に立って大きく見渡す。\n例文：On the whole, the conference was a great success.（全体として見れば、その学会は大成功だった。）", ""],
+        ["idiom", "standard", "pass away", "亡くなる・死去する", "気絶する", "通り過ぎる", "配布する", "【意味】亡くなる、他界する（＝die の婉曲表現）\nコアイメージ：この世から向こうへ静かに去っていく（pass away）。\n例文：Her grandfather passed away peacefully at the age of ninety-two.（彼女の祖父は92歳で安らかに亡くなった。）", ""],
+        ["idiom", "standard", "pay off", "（努力が）報われる・借金を完済する", "〜を延期する", "〜を解雇する", "〜に仕返しする", "【意味】①（努力・投資などが）報われる、成功する　②借金を完済する\nコアイメージ：支払い（pay）を完全に終えてスッキリ離れる（off）。\n例文：All those months of late-night studying finally paid off.（何ヶ月にもわたる深夜までの勉強がついに報われた。）", ""],
+        ["idiom", "standard", "run into", "〜に偶然出会う・衝突する", "〜を使い果たす", "〜を調査する", "〜をひく（車で）", "【意味】①〜にばったり出会う（＝come across）　②（困難・壁に）ぶつかる\nコアイメージ：走っていて相手の懐の中（into）へ飛び込む。\n例文：I ran into my elementary school teacher at the airport yesterday.（昨日空港で小学校の先生にばったり出会った。）", ""],
+        ["idiom", "standard", "on behalf of", "〜を代表して・〜に代わって", "〜に反対して", "〜のせいで", "〜を無視して", "【意味】〜を代表して、〜に代わって（＝representing）\nコアイメージ：〜の側（behalf）に立って発言・行動する。\n例文：On behalf of the entire staff, I would like to thank you for your support.（全スタッフを代表して、皆様のご支援に感謝申し上げます。）", ""],
+        ["idiom", "standard", "result in", "（結果として）〜になる・引き起こす", "〜が原因で起こる", "〜から逃れる", "〜を中止する", "【意味】（原因が）〜という結果になる、〜を引き起こす（＝lead to）\nコアイメージ：結果の中（in）へ着地する。result from（〜が原因で起こる）と因果の向きが逆。\n例文：The heavy snowfall resulted in the closure of several highways.（大雪の結果、いくつかの高速道路が閉鎖された。）", ""],
+        ["idiom", "standard", "appeal to", "〜に訴える・魅力を感じさせる", "〜を拒絶する・退ける", "〜に謝罪する", "〜を軽蔑する", "【意味】①（感情・理性などに）訴える　②（人に）魅力を感じさせる、気に入られる\nコアイメージ：相手の心に向かって（to）呼びかける（appeal）。\n例文：The colorful design of the book appealed to young readers.（その本のカラフルなデザインは若い読者の心を引きつけた。）", ""],
+        ["idiom", "standard", "as a whole", "全体として", "部分的に・個別に", "一時的に", "例外的に", "【意味】全体として、全体的に見れば（＝overall, in general）\nコアイメージ：バラバラの要素ではなく一つのまとまり（a whole）として。\n例文：The population as a whole is aging rapidly in many developed countries.（多くの先進国では人口全体として急速に高齢化が進んでいる。）", ""],
+        ["idiom", "standard", "at the expense of", "〜を犠牲にして", "〜の利益のために", "〜のおかげで", "〜と引き換えに無料で", "【意味】〜を犠牲にして（＝at the sacrifice of）\nコアイメージ：〜という代償・費用（expense）を支払う地点（at）で。\n例文：He achieved career success at the expense of his personal health.（彼は自分自身の健康を犠牲にして仕事での成功を手に入れた。）", ""],
+        ["idiom", "standard", "break out", "（戦争・火事・病気が）勃発する・発生する", "鎮火する・終結する", "脱獄する・逃走する", "故障する・止まる", "【意味】（戦争・火事・伝染病・暴動などが）突然発生する、勃発する\nコアイメージ：抑えられていたものが殻を破って外（out）へ噴き出す。\n例文：A fire broke out in the warehouse late last night.（昨夜遅く倉庫で火災が発生した。）", ""],
+        ["idiom", "standard", "by means of", "〜によって・〜という手段で", "〜にもかかわらず", "〜の代わりに", "〜を無視して", "【意味】〜によって、〜という手段を用いて（＝using, through）\nコアイメージ：手段・方法（means）を経由して（by）。\n例文：We crossed the wide river by means of a small wooden ferry.（私たちは小さな木製の渡し船を使ってその広い川を渡った。）", ""],
+        ["idiom", "standard", "call for", "〜を要求する・必要とする", "〜を中止する", "〜を訪問する", "〜を呼び戻す", "【意味】〜を要求する、必要とする（＝require, demand）\nコアイメージ：目標（for ～）を求めて声を上げる（call）。\n例文：This urgent situation calls for immediate and decisive action.（この緊急事態は迅速かつ断固たる行動を必要としている。）", ""],
+        ["idiom", "standard", "cope with", "〜にうまく対処する", "〜から逃げ出す", "〜を悪化させる", "〜を無視する", "【意味】（困難・問題・ストレスなどに）うまく対処する、対応する（＝deal with, handle）\nコアイメージ：問題と四つに組んで（with）渡り合う（cope）。\n例文：She learned effective ways to cope with exam stress.（彼女は試験のストレスにうまく対処する効果的な方法を学んだ。）", ""],
+        ["idiom", "standard", "fall behind", "遅れをとる", "先頭に立つ", "追いつく", "脱落する", "【意味】（競争・勉強・支払いなどで）遅れをとる、後れをとる\nコアイメージ：集団の後ろ（behind）へ落ちてしまう（fall）。\n例文：If you miss too many classes, you will quickly fall behind.（あまり多くの授業を休むと、すぐに遅れをとってしまうよ。）", ""],
+        ["idiom", "standard", "for the time being", "当分の間・さしあたり", "永久に・ずっと", "過去の栄光として", "時間通りに", "【意味】当分の間、さしあたり（＝for now, temporarily）\nコアイメージ：現在存在している時間（the time being）の間だけは。\n例文：You can stay at my apartment for the time being until you find a place.（部屋が見つかるまで当分の間私のアパートに泊まっていいよ。）", ""],
+        ["idiom", "standard", "in vain", "無駄に・徒労に", "大成功して", "熱心に・必死に", "偶然に・幸運にも", "【意味】無駄に、徒労に、甲斐なく（＝without success）\nコアイメージ：中身が空っぽ（vain）の状態の中で（in）。\n例文：They searched the entire forest for the lost dog, but in vain.（彼らは迷子の犬を探して森中を捜索したが、無駄に終わった。）", ""],
+        ["idiom", "standard", "keep track of", "〜の動向を把握する・記録し続ける", "〜を見失う・忘れる", "〜を妨害する", "〜を無視する", "【意味】〜の動向・進捗を把握する、記録し続ける\nコアイメージ：足跡（track）をずっと追い続ける（keep）。対義語は lose track of（見失う）。\n例文：Using a notebook helps me keep track of my daily study hours.（ノートを使うと毎日の勉強時間を把握するのに役立つ。）", ""],
+        ["idiom", "standard", "make ends meet", "収支を合わせる・やりくりする", "大金持ちになる", "借金を踏み倒す", "計画を途中で断念する", "【意味】収支を合わせる、収入の範囲内でやりくりする\nコアイメージ：収入の端（end）と支出の端（end）をぴたりと合わせる（meet）。\n例文：With rising living costs, many families struggle to make ends meet.（生活費の上昇に伴い、多くの家庭が家計のやりくりに苦労している。）", ""],
+        ["idiom", "standard", "on the contrary", "それどころか・反対に", "同様に・同じく", "その結果として", "言い換えれば", "【意味】それどころか、それとは反対に（＝quite the opposite）\nコアイメージ：前の否定文を受けて、真逆の側（the contrary）に立って述べる。\n例文：It wasn't boring at all; on the contrary, it was the best lecture I've ever attended.（全く退屈などではなく、それどころか今まで出席した中で最高の講義だった。）", ""],
+        ["idiom", "standard", "point out", "〜を指摘する", "〜を隠す・もみ消す", "〜を延期する", "〜を諦める", "【意味】（事実・誤り・重要性などを）指摘する（＝indicate）\nコアイメージ：指さして（point）外（out）へはっきり示す。\n例文：The editor pointed out several grammatical errors in my draft.（編集者は私の草稿にあるいくつかの文法上の誤りを指摘した。）", ""],
+        ["idiom", "standard", "take over", "〜を引き継ぐ・買収する", "〜を放棄する", "〜を見下す", "〜を延期する", "【意味】（仕事・役職・会社などを）引き継ぐ、乗っ取る、買収する\nコアイメージ：前の人から上（over）へ受け取って自分のものにする（take）。\n例文：Ms. Sato will take over as head of the department next month.（来月、佐藤さんが部長の職を引き継ぎます。）", ""],
+
+        /* --- 英熟語：上級 (40問) --- */
+        ["idiom", "advanced", "do away with", "〜を廃止する・なくす", "〜を復活させる", "〜と協力する", "〜を我慢する", "【意味】（制度・法律・習慣などを）廃止する、撤廃する（＝abolish, eliminate）\nコアイメージ：離れたところ（away）へやってしまって縁を切る（with）。\n例文：Many schools have done away with strict rules regarding hair color.（多くの学校が髪色に関する厳しい校則を廃止した。）", ""],
+        ["idiom", "advanced", "abide by", "（規則・決定・約束に）従う・守る", "〜に違反する", "〜を通り過ぎる", "〜に耐える", "【意味】（法律・規則・合意などを）遵守する、従う（＝obey, observe）\nコアイメージ：規則のそば（by）にじっと留まり続ける（abide）。\n例文：All participants must abide by the rules of the tournament.（すべての参加者は大会の規則を守らなければならない。）", ""],
+        ["idiom", "advanced", "allow for", "〜を考慮に入れる・見込む", "〜を禁止する", "〜を無視する", "〜に謝罪する", "【意味】（遅延・誤差・出費などを）あらかじめ計算に入れる、見込む（＝take into account）\nコアイメージ：余裕のスペース（for ～）を許して空けておく（allow）。\n例文：We should leave early to allow for heavy traffic on the highway.（高速道路の渋滞を見込んで早めに出発すべきだ。）", ""],
+        ["idiom", "advanced", "amount to", "結局〜になる・合計〜に達する", "〜から生じる", "〜に反対する", "〜を乗り越える", "【意味】①合計〜になる　②結局〜に等しい（＝be equivalent to）\nコアイメージ：積み上がった山が最終的にその頂点（to ～）に達する（amount）。\n例文：Refusing to answer the question amounts to admitting guilt.（質問に答えるのを拒否することは事実上罪を認めることに等しい。）", ""],
+        ["idiom", "advanced", "attend to", "〜に対処する・世話をする・注意を払う", "〜に出席する", "〜に反対する", "〜を諦める", "【意味】（仕事・客・病人・問題などに）対処する、世話をする（＝deal with, take care of）\nコアイメージ：対象に向かって（to）意識を伸ばす（attend）。attend（出席する）は他動詞。\n例文：I have some urgent business to attend to before noon.（正午前に片付けなければならない急用がいくつかある。）", ""],
+        ["idiom", "advanced", "attribute A to B", "AはBのおかげ・せいだと思う", "AをBから奪う", "AをBに翻訳する", "AをBと比較する", "【意味】A（結果）をB（原因）に帰する、AはBのせいだと思う（＝ascribe A to B）\nコアイメージ：結果Aの原因の矢印をBへ向ける（to）。\n例文：Doctors attribute the rise in allergies to changes in lifestyle.（医師たちはアレルギーの増加を生活習慣の変化に起因すると考えている。）", ""],
+        ["idiom", "advanced", "bear with", "〜を我慢する・辛抱強く聞く", "〜と戦う", "〜を生み出す", "〜を運ぶ", "【意味】（人・遅れ・不便などを）辛抱する、我慢する（＝be patient with）\nコアイメージ：重荷を抱えたまま（bear）相手と一緒に（with）耐える。\n例文：Please bear with me while I explain the details of the proposal.（提案の詳細を説明する間、どうか辛抱強くお付き合いください。）", ""],
+        ["idiom", "advanced", "boil down to", "結局〜に要約される・帰着する", "沸騰して溢れる", "〜を拡大する", "〜を複雑にする", "【意味】結局〜ということになる、要するに〜だ（＝come down to）\nコアイメージ：鍋の水分を煮詰めて（boil down）最後に残るエッセンス（to ～）。\n例文：The disagreement really boils down to a lack of trust between them.（その意見の相違は結局のところ二人の間の信頼欠如に帰着する。）", ""],
+        ["idiom", "advanced", "bring home to", "〜を痛感させる・納得させる", "〜を家に持ち帰る", "〜を隠す", "〜を忘れる", "【意味】〜を痛感させる、身に染みて分からせる\nコアイメージ：遠い他人事だった事実を自分の家（home）の玄関先（to）まで連れてくる（bring）。\n例文：The documentary brought home to us the severity of climate change.（そのドキュメンタリーは私たちに気候変動の深刻さを痛感させた。）", ""],
+        ["idiom", "advanced", "brush up on", "〜を復習する・磨き直す", "〜を無視する", "〜を掃除する", "〜を批判する", "【意味】（以前学んだ語学や技術を）復習する、磨き直す（＝review, polish）\nコアイメージ：ほこりをかぶった知識の上（on）にブラシをかけて（brush up）ピカピカにする。\n例文：I need to brush up on my French before traveling to Paris.（パリへ旅行する前にフランス語を復習しておく必要がある。）", ""],
+        ["idiom", "advanced", "by virtue of", "〜のおかげで・〜によって", "〜にもかかわらず", "〜に違反して", "〜の代わりに", "【意味】〜のおかげで、〜の力によって（＝because of, by means of）\nコアイメージ：〜が持つ優れた力・美徳（virtue）によって（by）。\n例文：She succeeded by virtue of her relentless effort and creativity.（彼女はたゆまぬ努力と創造力のおかげで成功を収めた。）", ""],
+        ["idiom", "advanced", "call into question", "〜に疑問を投げかける・疑う", "〜を質問する", "〜を解決する", "〜を承認する", "【意味】（正当性・真実性などを）疑問視する、異議を唱える（＝doubt, challenge）\nコアイメージ：議論・疑問の場（into question）へ呼び出す（call）。\n例文：New evidence has called into question the accuracy of the original report.（新たな証拠が当初の報告書の正確性に疑問を投げかけている。）", ""],
+        ["idiom", "advanced", "come across", "〜に偶然出会う・見つける", "〜を横切る", "〜を思いつく", "〜を乗り越える", "【意味】（人・本・言葉などに）偶然出会う、ふと見つける（＝run into）\nコアイメージ：進んでいる途中で向こうから横切って（across）出くわす。\n例文：I came across an interesting article while browsing the library archives.（図書館のアーカイブを閲覧しているとき面白い記事をふと見つけた。）", ""],
+        ["idiom", "advanced", "come down with", "（病気）にかかる", "〜を思いつく", "〜を我慢する", "〜を降りる", "【意味】（風邪・インフルエンザなどの病気に）かかる（＝catch, contract）\nコアイメージ：体調がガクッと落ちて（come down）病気を抱え込む（with）。\n例文：Half of the office came down with the flu last week.（先週、オフィスの半数の人がインフルエンザにかかった。）", ""],
+        ["idiom", "advanced", "conform to", "（規則・基準・慣習に）従う・適合する", "〜に反抗する", "〜を確認する", "〜を構成する", "【意味】（規則・基準・社会の期待などに）従う、合わせる（＝comply with）\nコアイメージ：周囲と同じ形（form）へ一緒に（con-）合わせていく（to）。\n例文：All new buildings must conform to strict earthquake safety standards.（すべての新築建物は厳格な耐震安全基準に適合しなければならない。）", ""],
+        ["idiom", "advanced", "count on", "〜を当てにする・頼りにする", "〜を数え上げる", "〜を除外する", "〜に反対する", "【意味】〜を当てにする、頼りにする（＝rely on, depend on）\nコアイメージ：土台の上（on）に計算に入れて（count）計画を立てる。\n例文：You can always count on me whenever you need help.（助けが必要なときはいつでも私を頼りにしていいよ。）", ""],
+        ["idiom", "advanced", "dispense with", "〜なしで済ます・廃止する", "〜を分配する", "〜を処方する", "〜に頼る", "【意味】〜なしで済ます、不必要として省く（＝do without）\nコアイメージ：重荷を分け払って（dispense）手放す（with）。\n例文：Let's dispense with formalities and get straight to the point.（堅苦しい挨拶は抜きにして、すぐに本題に入りましょう。）", ""],
+        ["idiom", "advanced", "dwell on", "（過去の失敗・嫌なことを）くよくよ考える・詳述する", "〜に住む", "〜を忘れる", "〜を解決する", "【意味】（悲しみ・後悔・特定の話題に）いつまでもこだわる、くよくよ考える\nコアイメージ：同じ場所の上（on）にじっと住み着いて（dwell）離れない。\n例文：There is no point dwelling on past mistakes; focus on what you can do now.（過去の失敗をくよくよ考えても仕方がない。今できることに集中しなさい。）", ""],
+        ["idiom", "advanced", "engage in", "〜に従事する・参加する", "〜と婚約する", "〜を解雇する", "〜を避ける", "【意味】（活動・研究・議論などに）従事する、携わる（＝participate in）\nコアイメージ：活動の中（in）にがっちりと噛み合って（engage）取り組む。\n例文：Students are encouraged to engage in active discussion during class.（生徒たちは授業中に活発な議論に参加することが奨励されている。）", ""],
+        ["idiom", "advanced", "for the sake of", "〜のために・〜の目的で", "〜のせいで", "〜にもかかわらず", "〜の代わりに", "【意味】〜のために、〜の利益・目的のために（＝for the benefit of）\nコアイメージ：〜という目的・大義（sake）のために（for）。\n例文：Many people move to the countryside for the sake of their health.（多くの人が健康のために田舎へ移り住む。）", ""],
+        ["idiom", "advanced", "get the better of", "〜に勝つ・〜を負かす", "〜を改善する", "〜に負ける", "〜を諦める", "【意味】（相手・感情・誘惑などに）打ち勝つ、優位に立つ（＝defeat, overcome）\nコアイメージ：勝負のより良い側（the better）を手に入れる（get）。\n例文：Curiosity finally got the better of him, and he opened the box.（ついに好奇心が彼に打ち勝ち、彼はその箱を開けた。）", ""],
+        ["idiom", "advanced", "in light of", "〜を考慮して・〜に照らして", "〜を無視して", "〜の陰に隠れて", "〜に反対して", "【意味】〜を考慮して、〜に照らし合わせて（＝considering, in view of）\nコアイメージ：新しい事実という光（light）を当てて照らし出す中で（in）。\n例文：In light of recent developments, we have decided to revise our schedule.（最近の進展を考慮して、私たちはスケジュールを見直すことに決めた。）", ""],
+        ["idiom", "advanced", "lay off", "（従業員を）一時解雇する・やめる", "〜を延期する", "〜を横たえる", "〜を誇示する", "【意味】①（経営不振などで従業員を）一時解雇する　②やめる\nコアイメージ：仕事から離して（off）脇へ置く（lay）。\n例文：The factory had to lay off two hundred workers during the recession.（その工場は不況の間に200人の労働者を一時解雇しなければならなかった。）", ""],
+        ["idiom", "advanced", "live up to", "（期待・評判などに）応える・沿う", "〜を裏切る", "〜を見下す", "〜を諦める", "【意味】（期待・基準・評判などに）応える、沿う\nコアイメージ：高い基準（up to ～）に届くように生き抜く（live）。\n例文：The movie certainly lived up to all the hype surrounding it.（その映画は確かに周囲の前評判にしっかり応える出来だった。）", ""],
+        ["idiom", "advanced", "take into account", "〜を考慮に入れる", "〜を除外する", "〜を軽視する", "〜を忘却する", "【意味】〜を考慮に入れる（＝take ～ into consideration）\nコアイメージ：計算・勘定（account）の中へ取り込む（take into）。\n例文：Judges must take every piece of evidence into account before ruling.（裁判官は判決を下す前にすべての証拠を考慮に入れなければならない。）", ""],
+        ["idiom", "advanced", "as opposed to", "〜とは対照的に・〜ではなく", "〜と同様に・〜に加えて", "〜に賛成して", "〜の結果として", "【意味】〜とは対照的に、〜ではなく（＝in contrast to, rather than）\nコアイメージ：反対側（opposed）に置かれたものとして比較する。\n例文：We should focus on long-term growth as opposed to short-term profits.（短期的な利益ではなく長期的な成長に焦点を当てるべきだ。）", ""],
+        ["idiom", "advanced", "at stake", "危機に瀕して・賭けられて", "完全に安全で", "無関係で・どうでもよく", "秘密裏に・内密に", "【意味】（命・評判・将来などが）危機に瀕して、賭けられて（＝at risk）\nコアイメージ：賭け金（stake）としてテーブルの上に置かれている地点（at）にある。\n例文：Thousands of jobs are at stake if the factory closes down.（もしその工場が閉鎖されれば何千もの雇用が危機に瀕する。）", ""],
+        ["idiom", "advanced", "be bound to", "きっと〜する・〜する義務がある", "決して〜しない", "〜するのを嫌がる", "〜する余裕がない", "【意味】be bound to + 動詞の原形（きっと〜する、〜する運命にある／義務がある）\nコアイメージ：結ばれて（bound）その方向（to）へ向かうことが確定している。\n例文：If you keep practicing every day, your skills are bound to improve.（毎日練習を続ければ、あなたの技術はきっと上達する。）", ""],
+        ["idiom", "advanced", "come to terms with", "（つらい現実などを）受け入れる・折り合いをつける", "〜と絶交する", "〜を激しく非難する", "〜を無視する", "【意味】（悲しみ・敗北・変化などを）受け入れる、折り合いをつける\nコアイメージ：相手や現実との条件（terms）に合意する地点へたどり着く（come to）。\n例文：It took him years to come to terms with the end of his athletic career.（競技生活の終わりを受け入れるのに彼は何年もかかった。）", ""],
+        ["idiom", "advanced", "comply with", "（規則・要求・法律に）従う・応じる", "〜に違反する・逆らう", "〜を廃止する", "〜と競争する", "【意味】（規則・基準・命令などに）従う、応じる（＝obey, conform to）\nコアイメージ：相手の求めに満たして（comply）寄り添う（with）。\n例文：All companies must comply with environmental safety regulations.（すべての企業は環境安全規則に従わなければならない。）", ""],
+        ["idiom", "advanced", "draw on", "（経験・知識・資源などを）利用する・頼る", "〜を放棄する", "〜を枯渇させる", "〜を批判する", "【意味】（蓄積された経験・知識・資金などを）利用する、頼る（＝make use of）\nコアイメージ：貯蔵庫の上（on）から必要な分を引き出す（draw）。\n例文：The author drew on her own childhood experiences when writing the novel.（著者はその小説を書くにあたり自身の子供時代の経験を活用した。）", ""],
+        ["idiom", "advanced", "fall short of", "〜に達しない・期待外れに終わる", "〜をはるかに上回る", "〜を完全に満たす", "〜を放棄する", "【意味】（目標・基準・期待などに）達しない、及ばない\nコアイメージ：目標地点の手前（short of）に落ちてしまう（fall）。\n例文：Sales this quarter fell short of our initial expectations.（今四半期の売上は当初の期待に達しなかった。）", ""],
+        ["idiom", "advanced", "give way to", "〜に屈する・〜に取って代わられる", "〜を支配する", "〜を拒絶する", "〜を維持する", "【意味】①〜に屈する、譲歩する　②〜に取って代わられる\nコアイメージ：相手（to ～）のために道（way）を明け渡す（give）。\n例文：Traditional film cameras gradually gave way to digital cameras.（従来のフィルムカメラは徐々にデジタルカメラに取って代わられた。）", ""],
+        ["idiom", "advanced", "in retrospect", "振り返ってみると・回顧すると", "将来を予測すると", "現時点では", "表面的に見ると", "【意味】振り返ってみると、後から考えると（＝looking back）\nコアイメージ：後ろ（retro-）を見る（spect）視点の中で（in）。\n例文：In retrospect, moving to a new city was the best decision I ever made.（振り返ってみると、新しい街へ引っ越したことは今までで最良の決断だった。）", ""],
+        ["idiom", "advanced", "iron out", "（問題・意見の相違を）解決する・調整する", "〜を複雑にする", "〜を隠蔽する", "〜を悪化させる", "【意味】（細かな問題・誤解・相違などを）解決する、調整する（＝resolve, smooth out）\nコアイメージ：服のシワにアイロンをかけて（iron）きれいに伸ばしきる（out）。\n例文：The two teams met to iron out the remaining details of the contract.（両チームは契約の残された詳細を調整するために会合を開いた。）", ""],
+        ["idiom", "advanced", "narrow down", "〜を絞り込む", "〜を広げる・拡大する", "〜を放棄する", "〜を混同する", "【意味】（選択肢・候補・原因などを）絞り込む\nコアイメージ：幅を狭くして（narrow）下（down）へ絞っていく。\n例文：We have narrowed down the list of candidates to three finalists.（候補者リストを3人の最終選考者まで絞り込んだ。）", ""],
+        ["idiom", "advanced", "prevail over", "〜に打ち勝つ・優位に立つ", "〜に敗北する", "〜から逃げる", "〜に屈服する", "【意味】（敵・困難・悪などに）打ち勝つ、優位に立つ（＝triumph over）\nコアイメージ：相手の上（over）に力強く立ちはだかる（prevail）。\n例文：In the end, justice and truth prevailed over deception.（最後には正義と真実が欺瞞に打ち勝った。）", ""],
+        ["idiom", "advanced", "resort to", "（最後の手段として）〜に訴える", "〜を避ける・控える", "〜を解決する", "〜を称賛する", "【意味】（好ましくない手段・最後の手段に）訴える、頼る（＝turn to）\nコアイメージ：最終的な頼みの綱（resort）へと向かう（to）。to は前置詞なので後ろは名詞・動名詞。\n例文：Diplomats worked tirelessly so they would not have to resort to force.（外交官たちは武力に訴えずに済むようたゆまず働いた。）", ""],
+        ["idiom", "advanced", "stem from", "〜に由来する・〜から生じる", "〜を引き起こす", "〜を根絶する", "〜と無関係である", "【意味】〜に由来する、〜から生じる（＝arise from, originate in）\nコアイメージ：木の幹（stem）が根元（from ～）から伸びている。\n例文：Many communication problems stem from a lack of active listening.（多くのコミュニケーションの問題は積極的な傾聴の欠如から生じる。）", ""],
+        ["idiom", "advanced", "ward off", "〜をかわす・防ぐ", "〜を招き入れる", "〜に屈する", "〜を悪化させる", "【意味】（病気・危険・攻撃などを）かわす、防ぐ、撃退する（＝fend off, avert）\nコアイメージ：近づいてくる脅威を払い除けて遠ざける（off）。\n例文：Eating foods rich in vitamin C helps ward off winter colds.（ビタミンCが豊富な食品を食べることは冬の風邪を防ぐのに役立つ。）", ""],
+
+        /* --- 英熟語：鬼 (40問) --- */
+        ["idiom", "master", "hold water", "（理論・言い訳が）筋が通っている・通用する", "水を漏らす・欠陥がある", "沈黙を守る", "時間を稼ぐ", "【意味】（議論・理論・言い訳などが）筋が通っている、理にかなう（＝be valid / sound）\n由来：バケツや樽が水を漏らさずにしっかり保持できる（hold water）ことから。\n例文：His excuse for being late simply doesn't hold water.（彼の遅刻の言い訳はまったく筋が通っていない。）", ""],
+        ["idiom", "master", "bark up the wrong tree", "見当違いをする・お門違いの相手を責める", "正しい結論にたどり着く", "大声で助けを呼ぶ", "木に登って逃げる", "【意味】見当違いの追求をする、お門違いの相手を責める\n由来：猟犬が獲物のアライグマが逃げた木ではなく間違った木の根元に向かって吠える（bark）様子から。\n例文：If you think I took your notebook, you are barking up the wrong tree.（私が君のノートを取ったと思っているなら、それは見当違いだよ。）", ""],
+        ["idiom", "master", "beat around the bush", "遠回しに言う・核心を避ける", "単刀直入に話す", "藪をかき分けて進む", "徹底的に調査する", "【意味】核心に触れず遠回しに言う（＝avoid getting to the point）\n由来：鳥猟で茂み（bush）そのものではなく周囲を叩いて様子をうかがうことから。\n例文：Stop beating around the bush and tell me what really happened.（遠回しに言うのはやめて、本当は何が起きたのか話してくれ。）", ""],
+        ["idiom", "master", "bite the bullet", "歯を食いしばって耐える・腹をくくる", "無謀な挑戦をする", "秘密をうっかり漏らす", "途中で逃げ出す", "【意味】つらい状況や困難を歯を食いしばって耐える、決断を下す\n由来：麻酔がない時代の手術で負傷兵が痛みに耐えるため鉛の弾丸（bullet）を噛んだことから。\n例文：We have to bite the bullet and accept the higher tuition fees.（私たちは腹をくくって高い授業料を受け入れなければならない。）", ""],
+        ["idiom", "master", "burn the midnight oil", "夜遅くまで勉強する・働く", "資源を無駄遣いする", "朝早く起きる", "怒りを爆発させる", "【意味】夜遅くまで起きて勉強する、夜なべして働く\n由来：電気がなかった時代に夜遅くまでランプの油（oil）を燃やして読書・仕事をしたことから。\n例文：Many university students burn the midnight oil during final exam week.（多くの大学生が期末試験週間には夜遅くまで勉強する。）", ""],
+        ["idiom", "master", "by hook or by crook", "どんな手段を使ってでも・何が何でも", "合法的な手段のみで", "偶然の巡り合わせで", "全く努力せずに", "【意味】手段を選ばず何が何でも（＝by any means possible）\n由来：中世イングランドで農民が森の枯れ枝を鉤（hook）や羊飼いの杖（crook）で集める権利があったことから。\n例文：He was determined to win the championship by hook or by crook.（彼はどんな手段を使ってでも優勝を勝ち取る決意だった。）", ""],
+        ["idiom", "master", "call it a day", "今日の仕事・作業を切り上げる", "一日中働き続ける", "新しい計画を始める", "休暇を申請する", "【意味】今日の仕事・練習などを切り上げる（＝stop working for the day）\nコアイメージ：ここまでで「1日分（a day）」と呼ぶ（call it）ことにする。\n例文：We have been practicing for five hours; let's call it a day.（5時間も練習したから、今日はこの辺で切り上げよう。）", ""],
+        ["idiom", "master", "cast pearls before swine", "豚に真珠・価値の分からない人に貴重なものを与える", "才能ある人を見出す", "大金を寄付する", "宝石を隠す", "【意味】豚に真珠（価値の分からない相手に貴重なものや助言を与えること）\n由来：新約聖書マタイによる福音書の一節から。\n例文：Explaining classical poetry to him is like casting pearls before swine.（彼に古典詩を説明するのは豚に真珠のようなものだ。）", ""],
+        ["idiom", "master", "come to light", "明らかになる・明るみに出る", "闇に葬られる", "日の出を見る", "軽視される", "【意味】（隠されていた事実・秘密などが）明らかになる、発覚する（＝become known）\nコアイメージ：暗い場所から光（light）の当たる場所へ出てくる（come to）。\n例文：New evidence came to light decades after the historical event.（その歴史的出来事から数十年後に新たな証拠が明るみに出た。）", ""],
+        ["idiom", "master", "cut corners", "手抜きをする・費用や手間を省く", "角を鋭く削る", "近道をして早く着く", "完璧に仕上げる", "【意味】手間・時間・費用を省いて手抜きをする\n由来：レースや運転でコースの隅（corners）をショートカットして走る様子から。\n例文：When building a house, you should never cut corners on safety.（家を建てるときは安全性に関して決して手抜きをしてはいけない。）", ""],
+        ["idiom", "master", "draw the line at", "〜には一線を画す・〜だけは容認しない", "〜の絵を描く", "〜に賛成する", "〜を終了する", "【意味】〜には一線を画す、〜だけは許さない・しない\nコアイメージ：許容できる範囲の境界線（the line）をその地点（at ～）に引く（draw）。\n例文：I don't mind lending him books, but I draw the line at lending money.（彼に本を貸すのは構わないが、お金を貸すことだけは一線を画している。）", ""],
+        ["idiom", "master", "fall on deaf ears", "（忠告・訴えが）無視される・聞き入れられない", "熱心に聞き入れられる", "耳障りに響く", "誤解されて伝わる", "【意味】（忠告・警告・願いなどが）全く聞き入れられない、無視される（＝be ignored）\nコアイメージ：言葉が耳を傾けない耳（deaf ears）の上に落ちて弾かれる。\n例文：The residents' warnings about the old bridge fell on deaf ears.（古い橋に関する住民たちの警告は無視された。）", ""],
+        ["idiom", "master", "from scratch", "最初から・ゼロから", "傷だらけの状態から", "途中から引き継いで", "完成間近の段階から", "【意味】全くの最初から、ゼロから（＝from the very beginning）\n由来：19世紀のスポーツ競技で地面に引っ掻いて（scratch）引いたスタートラインから。\n例文：She learned how to write computer code completely from scratch.（彼女はコンピューターのコードの書き方を全くのゼロから学んだ。）", ""],
+        ["idiom", "master", "get wind of", "〜を聞きつける・うわさで知る", "〜を忘れ去る", "〜に圧倒される", "〜を秘密にする", "【意味】（秘密・計画などを）聞きつける、嗅ぎつける（＝hear a rumor of）\nコアイメージ：風（wind）に乗って運ばれてきた匂いを察知する。\n例文：If the press gets wind of this merger, stock prices will surge.（もしマスコミがこの合併の話を聞きつけたら、株価は急騰するだろう。）", ""],
+        ["idiom", "master", "give someone the cold shoulder", "〜を冷たくあしらう・よそよそしくする", "〜を温かく迎える", "〜に肩を貸す", "〜を厳しく叱る", "【意味】〜を冷たくあしらう、無視する（＝treat unfriendly / ignore）\n由来：招かれざる客に温かい料理ではなく冷めた肩肉（cold shoulder）を出した中世の習慣から。\n例文：Ever since their argument, she has been giving him the cold shoulder.（口論して以来ずっと、彼女は彼を冷たくあしらっている。）", ""],
+        ["idiom", "master", "go against the grain", "性分に合わない・時流に逆らう", "自然に受け入れられる", "穀物を収穫する", "順調に進む", "【意味】生まれつきの性質・信念に反する、抵抗がある（＝be contrary to one's nature）\nコアイメージ：木材の木目（the grain）に逆らって（against）カンナをかける。\n例文：Telling a lie goes completely against the grain for someone as honest as him.（嘘をつくことは彼のように誠実な人間にとって全く性分に反することだ。）", ""],
+        ["idiom", "master", "have a chip on one's shoulder", "根に持っている・喧嘩腰である", "肩の荷が下りている", "食欲旺盛である", "陽気で気さくである", "【意味】過去の不満や劣等感を根に持ってつっけんどんな態度をとる\n由来：19世紀アメリカで喧嘩を売る少年が肩に木片（chip）を載せ、相手に落とさせて喧嘩を始めたことから。\n例文：He seems to have a chip on his shoulder about not attending a famous university.（彼は有名大学に行かなかったことについて何かと突っかかる態度をとるようだ。）", ""],
+        ["idiom", "master", "in the dark", "事情を知らないで・暗闇の中で", "すべてを把握して", "公の場で", "危険な状態で", "【意味】事情を全く知らされないで（keep someone in the dark：知らせないでおく）\nコアイメージ：光（情報）が届かない暗闇の中（in the dark）に置かれている。\n例文：Employees were kept completely in the dark about the company's restructuring.（従業員たちは会社のリストラについて全く事情を知らされていなかった。）", ""],
+        ["idiom", "master", "keep one's fingers crossed", "幸運を祈る・うまくいくよう願う", "約束を破る", "指を怪我する", "厳しく批判する", "【意味】成功や幸運を祈る（＝hope for good luck）\n由来：十字架（cross）の形に人差し指と中指を重ねて魔除けと幸運を祈る欧米のジェスチャーから。\n例文：I have my final interview tomorrow, so keep your fingers crossed for me!（明日最終面接があるから、うまくいくよう祈っていてね！）", ""],
+        ["idiom", "master", "leave no stone unturned", "あらゆる手段を尽くす・徹底的に探す", "何もせず放置する", "石を積み上げる", "証拠を隠滅する", "【意味】あらゆる手段を尽くす、くまなく探す（＝try every possible means）\n由来：古代ギリシャの神託で「すべての石をひっくり返せ」と助言された逸話から。\n例文：Detectives vowed to leave no stone unturned in their search for the truth.（刑事たちは真実を追究するためにあらゆる手段を尽くすと誓った。）", ""],
+        ["idiom", "master", "let the cat out of the bag", "秘密をうっかり漏らす", "猫を外へ逃がす", "問題を解決する", "嘘をつき通す", "【意味】秘密をうっかり漏らす（＝reveal a secret carelessly）\n由来：市場で子豚と偽って袋（bag）に入れた猫（cat）をうっかり出してしまい詐欺がバレた話から。\n例文：We wanted to keep the trip a secret, but Tom let the cat out of the bag.（旅行を秘密にしておきたかったのに、トムがうっかりバラしてしまった。）", ""],
+        ["idiom", "master", "make a mountain out of a molehill", "針小棒大に言う・大げさに騒ぐ", "大問題を軽視する", "山登りに挑戦する", "コツコツ努力する", "【意味】小さなことを大げさに騒ぎ立てる（＝exaggerate a minor problem）\nコアイメージ：モグラ塚（molehill）ほどの小さな土盛りを巨大な山（mountain）のように騒ぐ。\n例文：It was just a minor typo; don't make a mountain out of a molehill.（ほんの小さな誤植だよ。そんなに大げさに騒がないで。）", ""],
+        ["idiom", "master", "off the cuff", "即興で・準備なしで", "カフスボタンを外して", "徹底的に準備して", "秘密裏に", "【意味】即興で、ぶっつけ本番で（＝impromptu, without preparation）\n由来：演説者が手元のメモをシャツのカフス（cuff）に書き留めて話したことから。\n例文：She is an amazing speaker who can deliver an inspiring talk completely off the cuff.（彼女はまったく準備なしの即興でも感動的なスピーチができる素晴らしい話し手だ。）", ""],
+        ["idiom", "master", "on the spur of the moment", "その場の弾みで・衝動的に", "綿密な計画のもとで", "長年の熟考の末に", "他人の強制によって", "【意味】その場の弾みで、衝動的に（＝impulsively）\nコアイメージ：馬の拍車（spur）で一瞬突かれた勢いのままに。\n例文：We decided to take a trip to Hokkaido on the spur of the moment.（私たちはその場の弾みで北海道へ旅行に行くことに決めた。）", ""],
+        ["idiom", "master", "spill the beans", "秘密をバラす・白状する", "料理を台無しにする", "証拠を隠滅する", "口を固く閉ざす", "【意味】秘密をバラす、計画を漏らす\n由来：古代ギリシャの投票で壺の中の豆（beans）をこぼしてしまい開票結果がバレたことに由来。\n例文：Nobody knew about the surprise party until Tom spilled the beans.（トムが秘密をバラすまで誰もサプライズパーティーのことを知らなかった。）", ""],
+        ["idiom", "master", "add fuel to the fire", "火に油を注ぐ・事態をさらに悪化させる", "事態を鎮静化させる", "新しい希望を与える", "問題を根本から解決する", "【意味】火に油を注ぐ（怒りや対立をさらに煽って悪化させる）\nコアイメージ：燃えている火（fire）にさらに燃料（fuel）を投下する。\n例文：His sarcastic remarks only added fuel to the fire during the argument.（彼の皮肉な発言は口論の最中に火に油を注ぐだけだった。）", ""],
+        ["idiom", "master", "at one's wits' end", "途方に暮れて・万策尽きて", "名案が次々と浮かんで", "余裕しゃくしゃくで", "怒りに震えて", "【意味】途方に暮れて、万策尽きて（＝completely puzzled / desperate）\nコアイメージ：自分の知恵（wits）の限界の端（end）まで追い詰められている地点（at）。\n例文：Having tried every possible solution, she was at her wits' end.（あらゆる可能な解決策を試したあと、彼女は万策尽きて途方に暮れていた。）", ""],
+        ["idiom", "master", "bend over backwards", "全力を尽くす・並々ならぬ努力をする", "怠けて手を抜く", "頑固に拒絶する", "後ろ向きに退却する", "【意味】人のために全力を尽くす、並々ならぬ努力をする\nコアイメージ：アクロバットのように背中を後ろへ反らす（bend over backwards）ほど無理をして頑張る。\n例文：The hotel staff bent over backwards to make our stay comfortable.（ホテルのスタッフは私たちの滞在が快適になるよう全力を尽くしてくれた。）", ""],
+        ["idiom", "master", "between a rock and a hard place", "板挟みになって・進退窮まって", "安定した安全な場所にいて", "自由気ままに選択できて", "楽観的な見通しを持って", "【意味】板挟みになって、どちらを選んでも困難な状況で（＝in a dilemma）\nコアイメージ：巨大な岩（a rock）と硬い壁（a hard place）の間に挟まれて身動きが取れない。\n例文：Caught between a rock and a hard place, the manager had to make a tough choice.（板挟みになり、そのマネージャーは苦渋の決断を下さなければならなかった。）", ""],
+        ["idiom", "master", "by and large", "概して・全体として見れば", "例外的に・まれに", "細部に至るまで", "全く〜ない", "【意味】概して、全体として見れば（＝on the whole, generally speaking）\n由来：帆船の航海用語で「順風（large）でも逆風（by）でも」つまりあらゆる状況を通じて、から。\n例文：By and large, the new curriculum has been well received by students.（概して、新しいカリキュラムは生徒たちに好評である。）", ""],
+        ["idiom", "master", "cost an arm and a leg", "法外に高い・大金がかかる", "非常に安価である", "無料で手に入る", "価値が全くない", "【意味】法外に高い、莫大な費用がかかる（＝be extremely expensive）\nコアイメージ：腕1本と脚1本を差し出すほどの途方もない代償がかかる。\n例文：Studying abroad at a private university can cost an arm and a leg.（私立大学への留学は莫大な費用がかかることがある。）", ""],
+        ["idiom", "master", "get out of hand", "手に負えなくなる・制御不能になる", "完全に管理下に置かれる", "手作業で丁寧に作られる", "簡単に解決する", "【意味】（状況・群衆などが）手に負えなくなる、制御不能になる（＝get out of control）\nコアイメージ：手綱を握っていた手（hand）から離れて外（out）へ暴走する。\n例文：The celebration got out of hand after midnight, so police were called.（真夜中を過ぎて祝賀騒ぎが手に負えなくなり、警察が呼ばれた。）", ""],
+        ["idiom", "master", "in the same boat", "同じ境遇にある・運命を共にして", "全く異なる立場にいて", "競争相手として対立して", "安全圏に逃れて", "【意味】（困難な状況において）同じ境遇にある、一蓮托生である\nコアイメージ：荒波の中を進む同じ一隻のボート（the same boat）に乗り合わせている。\n例文：Don't worry about failing the mock exam; we are all in the same boat.（模試の結果が悪くても心配するな、みんな同じ境遇だよ。）", ""],
+        ["idiom", "master", "jump on the bandwagon", "時流に乗る・勝ち馬に乗る", "流行に逆らって孤立する", "新しい流行を自ら創り出す", "計画から真っ先に降りる", "【意味】時流に乗る、勝ち馬に乗る、流行に便乗する\n由来：19世紀のアメリカ選挙で楽隊車（bandwagon）に飛び乗って勝ち候補を応援した習慣から。\n例文：Many tech companies quickly jumped on the bandwagon of generative AI.（多くのIT企業が生成AIの時流に素早く飛び乗った。）", ""],
+        ["idiom", "master", "keep at bay", "〜を寄せ付けない・食い止める", "〜を招き入れる", "〜に屈服する", "〜を放置する", "【意味】（敵・病気・問題などを）寄せ付けない、食い止める\n由来：狩猟で猟犬に追い詰められた獲物が吠え声（bay）の届く距離を保って対峙する様子から。\n例文：Regular exercise and a balanced diet help keep illnesses at bay.（定期的な運動とバランスの取れた食事は病気を寄せ付けないのに役立つ。）", ""],
+        ["idiom", "master", "miss the boat", "好機を逃す・乗り遅れる", "絶好の機会を掴む", "時間通りに到着する", "危機一髪で助かる", "【意味】好機を逃す、時流に乗り遅れる（＝miss an opportunity）\nコアイメージ：出発する船（the boat）に乗り遅れて港に取り残される。\n例文：If you don't apply before Friday, you will miss the boat.（金曜日までに応募しないと、絶好の機会を逃すことになるよ。）", ""],
+        ["idiom", "master", "once in a blue moon", "ごくまれに・めったに〜ない", "毎日欠かさず・頻繁に", "毎晩のように", "定期的に・必ず", "【意味】ごくまれに、めったに〜ない（＝very rarely）\n由来：ひと月に2度満月が見られる「ブルームーン」が数年に一度しか起きない珍しい現象であることから。\n例文：He lives in New York now, so we only see him once in a blue moon.（彼は今ニューヨークに住んでいるので、彼に会うのはごくまれだ。）", ""],
+        ["idiom", "master", "pull someone's leg", "〜をからかう・冗談を言って担ぐ", "〜の足を引っ張って邪魔する", "〜を全力で支援する", "〜に心から謝罪する", "【意味】〜をからかう、冗談を言って担ぐ（＝tease, joke with）\nコアイメージ：相手の脚を軽く引いてよろけさせるような茶目っ気のある冗談。\n例文：Are you really moving to Antarctica, or are you just pulling my leg?（本当に南極に引っ越すの、それともただからかっているだけ？）", ""],
+        ["idiom", "master", "read between the lines", "行間を読む・真意を汲み取る", "文字通りにしか受け取らない", "文章を飛ばし読みする", "誤字脱字を校正する", "【意味】行間を読む、言葉の裏にある真意を汲み取る\nコアイメージ：書かれた文字の行と行の間（between the lines）に隠された意図を読み取る。\n例文：Reading between the lines of her email, I sensed she was quite stressed.（彼女のメールの行間を読むと、彼女がかなりストレスを抱えていると感じられた。）", ""],
+        ["idiom", "master", "weather the storm", "危機を乗り切る・難局をしのぐ", "嵐に巻き込まれて挫折する", "天気予報を無視する", "問題から目を背ける", "【意味】危機を乗り切る、困難な時期を無事にしのぐ\n由来：船が激しい嵐（the storm）に耐え抜いて（weather）航行を続けることから。\n例文：With strong leadership, the company managed to weather the economic storm.（強力なリーダーシップにより、その会社は経済危機をなんとか乗り切った。）", ""]
+      ];
+
+      /* ========================================================================
+         2. Application State
+         ======================================================================== */
+      const state = {
+        category: "all",
+        difficulty: "standard",
+        timeLimit: 15,
+        questionCount: 10,
+        soundEnabled: true,
+        questions: [],
+        currentIndex: 0,
+        answered: false,
+        streak: 0,
+        maxStreak: 0,
+        correctCount: 0,
+        history: [],
+        timerId: null,
+        timeRemaining: 15,
+        reviewFilter: "all"
+      };
+
+      const CAT_NAMES = {
+        all: "📚 全分野",
+        vocab: "📖 英単語",
+        grammar: "✍️ 英文法",
+        idiom: "🔗 英熟語"
+      };
+
+      const CAT_SHORT = {
+        vocab: "英単語",
+        grammar: "英文法",
+        idiom: "英熟語"
+      };
+
+      const DIFF_SHORT = {
+        basic: "初級",
+        standard: "中級",
+        advanced: "上級",
+        master: "鬼"
+      };
+
+      /* ========================================================================
+         3. Web Audio API Sound Effects & Web Speech API Pronunciation
+         ======================================================================== */
+      let audioCtx = null;
+
+      function playTone(type) {
+        if (!state.soundEnabled) return;
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!audioCtx) audioCtx = new AudioContextClass();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          if (type === "click") {
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(520, now);
+            gain.gain.setValueAtTime(0.06, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+            osc.start(now);
+            osc.stop(now + 0.08);
+          } else if (type === "correct") {
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(587.33, now);
+            osc.frequency.setValueAtTime(880, now + 0.09);
+            gain.gain.setValueAtTime(0.11, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+            osc.start(now);
+            osc.stop(now + 0.28);
+          } else if (type === "wrong") {
+            osc.type = "sawtooth";
+            osc.frequency.setValueAtTime(210, now);
+            osc.frequency.linearRampToValueAtTime(150, now + 0.22);
+            gain.gain.setValueAtTime(0.08, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+            osc.start(now);
+            osc.stop(now + 0.25);
+          }
+        } catch (err) {
+          /* Ignore audio block errors */
+        }
+      }
+
+      function stopSpeech() {
+        try {
+          if ("speechSynthesis" in window) {
+            window.speechSynthesis.cancel();
+          }
+          document.querySelectorAll(".speaking").forEach(function (el) {
+            el.classList.remove("speaking");
+          });
+        } catch (err) {
+          /* Ignore speech errors */
+        }
+      }
+
+      function speakEnglish(text, triggerBtn) {
+        if (!text) return;
+        try {
+          if (!("speechSynthesis" in window)) return;
+          stopSpeech();
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.lang = "en-US";
+          utterance.rate = 0.94;
+
+          if (triggerBtn) {
+            triggerBtn.classList.add("speaking");
+            utterance.onend = function () {
+              triggerBtn.classList.remove("speaking");
+            };
+            utterance.onerror = function () {
+              triggerBtn.classList.remove("speaking");
+            };
+          }
+          window.speechSynthesis.speak(utterance);
+        } catch (err) {
+          /* Ignore speech errors */
+        }
+      }
+
+      /* ========================================================================
+         4. Screen Switching & Utility Helpers
+         ======================================================================== */
+      function showScreen(screenId) {
+        stopSpeech();
+        clearQuizTimer();
+        const shell = document.getElementById("app-shell");
+        if (screenId === "screen-quiz") {
+          shell.classList.add("quiz-mode");
+        } else {
+          shell.classList.remove("quiz-mode");
+        }
+
+        document.querySelectorAll(".screen").forEach(function (sec) {
+          sec.classList.remove("active");
+        });
+        const target = document.getElementById(screenId);
+        if (target) target.classList.add("active");
+        window.scrollTo(0, 0);
+      }
+
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = temp;
+        }
+        return copy;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function clearQuizTimer() {
+        if (state.timerId !== null) {
+          clearInterval(state.timerId);
+          state.timerId = null;
+        }
+      }
+
+      /* ========================================================================
+         5. Quiz Logic
+         ======================================================================== */
+      function buildQuizQuestions() {
+        const pool = RAW_QUESTIONS.filter(function (q) {
+          const catMatch = state.category === "all" || q[0] === state.category;
+          const diffMatch = state.difficulty === "mix" || q[1] === state.difficulty;
+          return catMatch && diffMatch;
+        });
+
+        const shuffled = shuffleArray(pool);
+        const picked = shuffled.slice(0, Math.min(state.questionCount, shuffled.length));
+
+        return picked.map(function (item) {
+          const choices = shuffleArray([item[3], item[4], item[5], item[6]]);
+          return {
+            category: item[0],
+            difficulty: item[1],
+            prompt: item[2],
+            correct: item[3],
+            choices: choices,
+            explanation: item[7],
+            jp: item[8] || ""
+          };
+        });
+      }
+
+      function startQuiz() {
+        state.questions = buildQuizQuestions();
+        state.currentIndex = 0;
+        state.answered = false;
+        state.streak = 0;
+        state.maxStreak = 0;
+        state.correctCount = 0;
+        state.history = [];
+
+        showScreen("screen-quiz");
+        renderCurrentQuestion();
+      }
+
+      function getSpeechTextForQuestion(q, revealAnswer) {
+        if (q.category === "grammar") {
+          if (revealAnswer) {
+            return q.prompt.replace(/\(\s*\)/g, q.correct);
+          }
+          return q.prompt.replace(/\(\s*\)/g, " ... ");
+        }
+        return q.prompt;
+      }
+
+      function renderCurrentQuestion() {
+        clearQuizTimer();
+        stopSpeech();
+        state.answered = false;
+
+        const q = state.questions[state.currentIndex];
+        const total = state.questions.length;
+
+        document.getElementById("quiz-progress-text").textContent =
+          "第 " + (state.currentIndex + 1) + " / " + total + " 問";
+        document.getElementById("quiz-streak-pill").textContent =
+          "🔥 " + state.streak + " 連続正解";
+
+        document.getElementById("q-cat-tag").textContent = CAT_SHORT[q.category] || q.category;
+        document.getElementById("q-diff-tag").textContent = DIFF_SHORT[q.difficulty] || q.difficulty;
+
+        const grammarSpeakBtn = document.getElementById("btn-speak-grammar");
+        const contentArea = document.getElementById("q-content-area");
+
+        if (q.category === "grammar") {
+          grammarSpeakBtn.style.display = "inline-flex";
+          const formattedSentence = escapeHtml(q.prompt).replace(
+            /\(\s*\)/g,
+            '<span class="blank-slot">(　　)</span>'
+          );
+          contentArea.innerHTML =
+            '<div class="q-sentence-wrap">' +
+            '<div id="q-sentence-display" class="q-sentence-text">' + formattedSentence + "</div>" +
+            '<div id="q-jp-display" class="q-jp-trans-box" style="display: none;"></div>' +
+            "</div>";
+        } else {
+          grammarSpeakBtn.style.display = "none";
+          contentArea.innerHTML =
+            '<div class="q-word-wrap">' +
+            '<div class="q-word-text">' + escapeHtml(q.prompt) + "</div>" +
+            '<button id="btn-speak-word" type="button" class="speak-pill-btn" aria-label="英語を発音">' +
+            '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' +
+            '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>' +
+            '<path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>' +
+            "</svg>" +
+            "<span>発音</span>" +
+            "</button>" +
+            "</div>";
+
+          const wordSpeakBtn = document.getElementById("btn-speak-word");
+          if (wordSpeakBtn) {
+            wordSpeakBtn.addEventListener("click", function () {
+              speakEnglish(q.prompt, wordSpeakBtn);
+            });
+          }
+        }
+
+        // Render 4 choices
+        const choicesList = document.getElementById("choices-list");
+        const letters = ["A", "B", "C", "D"];
+        choicesList.innerHTML = q.choices
+          .map(function (choiceText, idx) {
+            return (
+              '<button type="button" class="choice-btn" data-choice-idx="' + idx + '">' +
+              '<span class="choice-letter">' + letters[idx] + "</span>" +
+              '<span class="choice-label">' + escapeHtml(choiceText) + "</span>" +
+              "</button>"
+            );
+          })
+          .join("");
+
+        choicesList.querySelectorAll(".choice-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const idx = parseInt(btn.getAttribute("data-choice-idx"), 10);
+            handleAnswer(q.choices[idx]);
+          });
+        });
+
+        // Reset bottom action bar
+        const bottomBar = document.getElementById("quiz-bottom-bar");
+        const statusMsg = document.getElementById("bar-status-msg");
+        const nextBtn = document.getElementById("btn-next-question");
+        const nextLabel = document.getElementById("next-btn-label");
+
+        bottomBar.classList.remove("state-correct", "state-wrong");
+        statusMsg.textContent = "4つの選択肢から1つを選んでください";
+        nextBtn.classList.remove("visible");
+        nextLabel.textContent =
+          state.currentIndex + 1 >= total ? "結果を見る" : "次の問題へ";
+
+        // Timer handling
+        const timerTrack = document.getElementById("timer-track");
+        const timerFill = document.getElementById("timer-fill");
+        if (state.timeLimit > 0) {
+          timerTrack.style.visibility = "visible";
+          state.timeRemaining = state.timeLimit;
+          timerFill.style.width = "100%";
+          timerFill.classList.remove("warning");
+
+          const stepMs = 100;
+          state.timerId = setInterval(function () {
+            state.timeRemaining -= stepMs / 1000;
+            const pct = Math.max(0, (state.timeRemaining / state.timeLimit) * 100);
+            timerFill.style.width = pct + "%";
+            if (state.timeRemaining <= 4) {
+              timerFill.classList.add("warning");
+            }
+            if (state.timeRemaining <= 0) {
+              clearQuizTimer();
+              handleAnswer(null);
+            }
+          }, stepMs);
+        } else {
+          timerTrack.style.visibility = "hidden";
+        }
+      }
+
+      function handleAnswer(selectedChoice) {
+        if (state.answered) return;
+        state.answered = true;
+        clearQuizTimer();
+
+        const q = state.questions[state.currentIndex];
+        const isTimeout = selectedChoice === null;
+        const isCorrect = !isTimeout && selectedChoice === q.correct;
+
+        if (isCorrect) {
+          state.correctCount += 1;
+          state.streak += 1;
+          if (state.streak > state.maxStreak) {
+            state.maxStreak = state.streak;
+          }
+          playTone("correct");
+        } else {
+          state.streak = 0;
+          playTone("wrong");
+        }
+
+        document.getElementById("quiz-streak-pill").textContent =
+          "🔥 " + state.streak + " 連続正解";
+
+        // Highlight choice buttons
+        const choiceBtns = document.querySelectorAll("#choices-list .choice-btn");
+        choiceBtns.forEach(function (btn, idx) {
+          btn.disabled = true;
+          const text = q.choices[idx];
+          if (text === q.correct) {
+            btn.classList.add("is-correct");
+          } else if (!isTimeout && text === selectedChoice) {
+            btn.classList.add("is-wrong");
+          } else {
+            btn.classList.add("is-dimmed");
+          }
+        });
+
+        // For grammar questions, fill blank and show Japanese translation immediately
+        if (q.category === "grammar") {
+          const sentenceEl = document.getElementById("q-sentence-display");
+          const jpEl = document.getElementById("q-jp-display");
+          if (sentenceEl) {
+            sentenceEl.innerHTML = escapeHtml(q.prompt).replace(
+              /\(\s*\)/g,
+              '<span class="blank-filled">' + escapeHtml(q.correct) + "</span>"
+            );
+          }
+          if (jpEl && q.jp) {
+            jpEl.innerHTML = '<span class="q-jp-tag">訳</span>' + escapeHtml(q.jp);
+            jpEl.style.display = "block";
+          }
+        }
+
+        // Update bottom action bar
+        const bottomBar = document.getElementById("quiz-bottom-bar");
+        const statusMsg = document.getElementById("bar-status-msg");
+        const nextBtn = document.getElementById("btn-next-question");
+
+        if (isCorrect) {
+          bottomBar.classList.add("state-correct");
+          statusMsg.textContent = "⭕ 正解！";
+        } else if (isTimeout) {
+          bottomBar.classList.add("state-wrong");
+          statusMsg.textContent = "⏰ 時間切れ！";
+        } else {
+          bottomBar.classList.add("state-wrong");
+          statusMsg.textContent = "❌ 不正解…";
+        }
+        nextBtn.classList.add("visible");
+
+        state.history.push({
+          question: q,
+          userChoice: isTimeout ? "（時間切れ）" : selectedChoice,
+          isCorrect: isCorrect
+        });
+      }
+
+      function goToNextQuestion() {
+        playTone("click");
+        if (state.currentIndex + 1 < state.questions.length) {
+          state.currentIndex += 1;
+          renderCurrentQuestion();
+        } else {
+          showResults();
+        }
+      }
+
+      /* ========================================================================
+         6. Result & Review Screens
+         ======================================================================== */
+      function showResults() {
+        showScreen("screen-result");
+
+        const total = state.questions.length;
+        const pct = total > 0 ? Math.round((state.correctCount / total) * 100) : 0;
+
+        let rank = "D";
+        let headline = "次はもっと伸ばせます！";
+        if (pct === 100) {
+          rank = "S";
+          headline = "パーフェクト達成！圧巻の実力です！";
+        } else if (pct >= 80) {
+          rank = "A";
+          headline = "素晴らしい成績です！合格圏内！";
+        } else if (pct >= 60) {
+          rank = "B";
+          headline = "ナイスファイト！着実に力がついています！";
+        } else if (pct >= 40) {
+          rank = "C";
+          headline = "間違えた問題を復習して定着させよう！";
+        }
+
+        document.getElementById("result-rank").textContent = rank;
+        document.getElementById("result-headline").textContent = headline;
+        document.getElementById("metric-accuracy").textContent =
+          state.correctCount + " / " + total + " (" + pct + "%)";
+        document.getElementById("metric-streak").textContent =
+          "🔥 " + state.maxStreak + " 連続";
+
+        state.reviewFilter = "all";
+        document.querySelectorAll(".filter-tab-btn").forEach(function (tab) {
+          tab.classList.toggle("active", tab.getAttribute("data-filter") === "all");
+        });
+        renderReviewList();
+      }
+
+      function renderReviewList() {
+        const listEl = document.getElementById("review-list");
+        const filtered = state.history
+          .map(function (entry, idx) {
+            return { entry: entry, index: idx };
+          })
+          .filter(function (item) {
+            if (state.reviewFilter === "wrong") {
+              return !item.entry.isCorrect;
+            }
+            return true;
+          });
+
+        if (filtered.length === 0) {
+          listEl.innerHTML =
+            '<div class="review-item-card" style="text-align:center; border-left-color:#10B981;">' +
+            "<strong>該当する問題はありません 🎉</strong>" +
+            "</div>";
+          return;
+        }
+
+        listEl.innerHTML = filtered
+          .map(function (item) {
+            const h = item.entry;
+            const q = h.question;
+            const completedPrompt =
+              q.category === "grammar"
+                ? q.prompt.replace(/\(\s*\)/g, "[" + q.correct + "]")
+                : q.prompt;
+
+            const jpHtml =
+              q.category === "grammar" && q.jp
+                ? '<div class="review-jp-sub">🇯🇵 ' + escapeHtml(q.jp) + "</div>"
+                : "";
+
+            const userBadge = h.isCorrect
+              ? ""
+              : '<span class="ans-pill-ng">あなたの解答: ' + escapeHtml(h.userChoice) + "</span>";
+
+            return (
+              '<button type="button" class="review-item-card ' +
+              (h.isCorrect ? "correct" : "wrong") +
+              '" data-hist-idx="' +
+              item.index +
+              '">' +
+              '<div class="review-item-top">' +
+              '<div class="q-badges">' +
+              '<span class="q-tag">' + (CAT_SHORT[q.category] || q.category) + "</span>" +
+              '<span class="q-tag q-tag-diff">' + (DIFF_SHORT[q.difficulty] || q.difficulty) + "</span>" +
+              "</div>" +
+              '<span style="font-size:0.8rem; font-weight:800; color:' +
+              (h.isCorrect ? "#059669" : "#DC2626") +
+              ';">' +
+              (h.isCorrect ? "⭕ 正解" : "❌ 不正解") +
+              " ›</span>" +
+              "</div>" +
+              '<div class="review-q-prompt">' + escapeHtml(completedPrompt) + "</div>" +
+              jpHtml +
+              '<div class="review-ans-row">' +
+              '<span class="ans-pill-ok">正解: ' + escapeHtml(q.correct) + "</span>" +
+              userBadge +
+              "</div>" +
+              "</button>"
+            );
+          })
+          .join("");
+
+        listEl.querySelectorAll(".review-item-card[data-hist-idx]").forEach(function (card) {
+          card.addEventListener("click", function () {
+            const idx = parseInt(card.getAttribute("data-hist-idx"), 10);
+            openDetailScreen(idx);
+          });
+        });
+      }
+
+      function openDetailScreen(histIdx) {
+        playTone("click");
+        const h = state.history[histIdx];
+        if (!h) return;
+        const q = h.question;
+
+        showScreen("screen-detail");
+
+        document.getElementById("detail-cat-tag").textContent = CAT_SHORT[q.category] || q.category;
+        document.getElementById("detail-diff-tag").textContent = DIFF_SHORT[q.difficulty] || q.difficulty;
+
+        const promptEl = document.getElementById("detail-prompt");
+        if (q.category === "grammar") {
+          promptEl.innerHTML = escapeHtml(q.prompt).replace(
+            /\(\s*\)/g,
+            '<span class="blank-filled">' + escapeHtml(q.correct) + "</span>"
+          );
+        } else {
+          promptEl.textContent = q.prompt;
+        }
+
+        const jpBox = document.getElementById("detail-jp-box");
+        if (q.category === "grammar" && q.jp) {
+          jpBox.textContent = "🇯🇵 日本語訳： " + q.jp;
+          jpBox.style.display = "block";
+        } else {
+          jpBox.style.display = "none";
+        }
+
+        const ansRow = document.getElementById("detail-ans-row");
+        ansRow.innerHTML =
+          '<span class="ans-pill-ok">正解: ' +
+          escapeHtml(q.correct) +
+          "</span>" +
+          (h.isCorrect
+            ? '<span class="ans-pill-ok">⭕ あなたの解答も正解</span>'
+            : '<span class="ans-pill-ng">あなたの解答: ' + escapeHtml(h.userChoice) + "</span>");
+
+        document.getElementById("detail-exp-box").textContent = q.explanation;
+
+        const detailSpeakBtn = document.getElementById("btn-speak-detail");
+        detailSpeakBtn.onclick = function () {
+          speakEnglish(getSpeechTextForQuestion(q, true), detailSpeakBtn);
+        };
+      }
+
+      /* ========================================================================
+         7. Event Binding & Initialization
+         ======================================================================== */
+      function initApp() {
+        // Populate total question counts per category on Step 1 buttons
+        document.querySelectorAll("[data-cat-count]").forEach(function (badge) {
+          const cat = badge.getAttribute("data-cat-count");
+          const total =
+            cat === "all"
+              ? RAW_QUESTIONS.length
+              : RAW_QUESTIONS.filter(function (q) {
+                  return q[0] === cat;
+                }).length;
+          badge.textContent = "（全" + total + "問）";
+        });
+
+        // Header sound toggle
+        const soundBtn = document.getElementById("btn-sound-toggle");
+        const soundIcon = document.getElementById("sound-icon");
+        if (soundBtn) {
+          soundBtn.addEventListener("click", function () {
+            state.soundEnabled = !state.soundEnabled;
+            if (soundIcon) {
+              soundIcon.textContent = state.soundEnabled ? "🔊" : "🔇";
+            }
+            if (state.soundEnabled) {
+              playTone("click");
+            } else {
+              stopSpeech();
+            }
+          });
+        }
+
+        // Header home button
+        const homeBtn = document.getElementById("btn-home");
+        if (homeBtn) {
+          homeBtn.addEventListener("click", function () {
+            playTone("click");
+            showScreen("screen-select");
+          });
+        }
+
+        // Step 1: Circular category buttons
+        const catBtns = document.querySelectorAll(".cat-circle-btn");
+        catBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const cat = btn.getAttribute("data-cat");
+            if (!cat) return;
+            state.category = cat;
+            catBtns.forEach(function (b) {
+              b.classList.toggle("selected", b === btn);
+            });
+            playTone("click");
+          });
+        });
+
+        // Step 1 -> Step 2 button
+        const toStep2Btn = document.getElementById("btn-to-step2");
+        if (toStep2Btn) {
+          toStep2Btn.addEventListener("click", function () {
+            playTone("click");
+            const badge = document.getElementById("badge-selected-cat");
+            if (badge) {
+              badge.textContent = CAT_NAMES[state.category] || CAT_NAMES.all;
+            }
+            showScreen("screen-settings");
+          });
+        }
+
+        // Step 2: Difficulty selection
+        const diffBtns = document.querySelectorAll(".diff-card-btn");
+        diffBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const diff = btn.getAttribute("data-diff");
+            if (!diff) return;
+            state.difficulty = diff;
+            diffBtns.forEach(function (b) {
+              b.classList.toggle("selected", b === btn);
+            });
+            playTone("click");
+          });
+        });
+
+        // Step 2: Time limit selection
+        const timeBtns = document.querySelectorAll(".seg-pill-btn[data-time]");
+        timeBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const val = parseInt(btn.getAttribute("data-time"), 10);
+            if (isNaN(val)) return;
+            state.timeLimit = val;
+            timeBtns.forEach(function (b) {
+              b.classList.toggle("selected", b === btn);
+            });
+            playTone("click");
+          });
+        });
+
+        // Step 2: Question count selection
+        const countBtns = document.querySelectorAll(".seg-pill-btn[data-count]");
+        countBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const val = parseInt(btn.getAttribute("data-count"), 10);
+            if (isNaN(val)) return;
+            state.questionCount = val;
+            countBtns.forEach(function (b) {
+              b.classList.toggle("selected", b === btn);
+            });
+            playTone("click");
+          });
+        });
+
+        // Step 2 -> Step 1 back button
+        const backStep1Btn = document.getElementById("btn-back-step1");
+        if (backStep1Btn) {
+          backStep1Btn.addEventListener("click", function () {
+            playTone("click");
+            showScreen("screen-select");
+          });
+        }
+
+        // Step 2 -> Step 3 start quiz button
+        const startQuizBtn = document.getElementById("btn-start-quiz");
+        if (startQuizBtn) {
+          startQuizBtn.addEventListener("click", function () {
+            playTone("click");
+            startQuiz();
+          });
+        }
+
+        // Step 3: Grammar speaker button
+        const grammarSpeakBtn = document.getElementById("btn-speak-grammar");
+        if (grammarSpeakBtn) {
+          grammarSpeakBtn.addEventListener("click", function () {
+            const q = state.questions[state.currentIndex];
+            if (q) {
+              speakEnglish(getSpeechTextForQuestion(q, state.answered), grammarSpeakBtn);
+            }
+          });
+        }
+
+        // Step 3: Next question button
+        const nextQuestionBtn = document.getElementById("btn-next-question");
+        if (nextQuestionBtn) {
+          nextQuestionBtn.addEventListener("click", function () {
+            goToNextQuestion();
+          });
+        }
+
+        // Step 4: Review filter tabs
+        const filterTabs = document.querySelectorAll(".filter-tab-btn");
+        filterTabs.forEach(function (tab) {
+          tab.addEventListener("click", function () {
+            const filter = tab.getAttribute("data-filter") || "all";
+            state.reviewFilter = filter;
+            filterTabs.forEach(function (t) {
+              t.classList.toggle("active", t === tab);
+            });
+            playTone("click");
+            renderReviewList();
+          });
+        });
+
+        // Step 4: Retry same settings button
+        const retrySameBtn = document.getElementById("btn-retry-same");
+        if (retrySameBtn) {
+          retrySameBtn.addEventListener("click", function () {
+            playTone("click");
+            startQuiz();
+          });
+        }
+
+        // Step 4: Return to category select button
+        const finishHomeBtn = document.getElementById("btn-finish-home");
+        if (finishHomeBtn) {
+          finishHomeBtn.addEventListener("click", function () {
+            playTone("click");
+            showScreen("screen-select");
+          });
+        }
+
+        // Step 5: Back to result list button
+        const backResultBtn = document.getElementById("btn-back-result");
+        if (backResultBtn) {
+          backResultBtn.addEventListener("click", function () {
+            playTone("click");
+            showScreen("screen-result");
+          });
+        }
+
+        // Keyboard shortcuts during quiz (1-4 / A-D to answer, Enter / Space for next)
+        document.addEventListener("keydown", function (e) {
+          const quizScreen = document.getElementById("screen-quiz");
+          if (!quizScreen || !quizScreen.classList.contains("active")) return;
+
+          const q = state.questions[state.currentIndex];
+          if (!q) return;
+
+          if (!state.answered) {
+            const keyMap = { "1": 0, "2": 1, "3": 2, "4": 3, a: 0, b: 1, c: 2, d: 3 };
+            const idx = keyMap[String(e.key).toLowerCase()];
+            if (typeof idx === "number" && q.choices[idx] !== undefined) {
+              e.preventDefault();
+              handleAnswer(q.choices[idx]);
+            }
+          } else if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            goToNextQuestion();
+          }
+        });
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
